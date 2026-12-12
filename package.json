@@ -13,7 +13,9 @@
     "three": "latest"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "latest",
+    "tailwindcss": "^4.3.5",
     "typescript": "latest",
     "vite": "latest"
   }
