@@ -10,8 +10,8 @@ import {
   Minus,
   Check,
   Sparkles,
-  Cookie,
 } from 'lucide-react';
+import brandLogo from '../pics/image.png';
 
 
 export const BRAND_CONFIG = {
@@ -24,9 +24,21 @@ export const BRAND_CONFIG = {
     { id: 'customize', label: 'Customize Cookies', active: false },
   ],
   socials: [
-    { name: 'Instagram', url: '#instagram', icon: 'instagram' },
-    { name: 'TikTok', url: '#tiktok', icon: 'tiktok' },
-    { name: 'Pinterest', url: '#pinterest', icon: 'pinterest' },
+    {
+      name: 'Instagram',
+      url: 'https://www.instagram.com/funchycookies?cnvx=YjlkZnYxeTY4Y3A=',
+      icon: 'instagram',
+    },
+    {
+      name: 'TikTok',
+      url: 'https://www.tiktok.com/@funchycookies?lang=en',
+      icon: 'tiktok',
+    },
+    {
+      name: 'Facebook',
+      url: 'https://www.facebook.com/profile.php?id=61597241880512',
+      icon: 'facebook',
+    },
   ],
 };
 
@@ -368,12 +380,14 @@ function SocialIcon({ type }) {
           <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
         </svg>
       );
-    default:
+    case 'facebook':
       return (
         <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
-          <path d="M12 2C6.48 2 2 6.48 2 12c0 4.25 2.67 7.9 6.44 9.34-.09-.78-.17-1.99.04-2.85.18-.78 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.78 0 3.16-1.88 3.16-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.96-1.25 2.62.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2Z" />
+          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z" />
         </svg>
       );
+    default:
+      return null;
   }
 }
 
@@ -928,13 +942,16 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
           <button
             onClick={() => setActiveView('featured')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer"
+            aria-label={BRAND_CONFIG.name}
+            className="flex items-center group cursor-pointer"
           >
-            <span className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-105 transition">
-              <Cookie className="w-5 h-5 text-[#F3C677]" />
-            </span>
-            <span className="font-bold tracking-[0.14em] text-xs sm:text-sm uppercase">
-              {BRAND_CONFIG.name}
+            <span className="h-10 w-24 sm:h-11 sm:w-28 rounded-xl overflow-hidden border border-white/20 shadow-lg group-hover:scale-105 transition flex items-center justify-center">
+              <img
+                src={brandLogo}
+                alt={BRAND_CONFIG.name}
+                className="w-full h-full object-cover object-[50%_54%] select-none pointer-events-none"
+                draggable={false}
+              />
             </span>
           </button>
 
@@ -1198,7 +1215,8 @@ export default function App() {
               <a
                 key={soc.name}
                 href={soc.url}
-                onClick={(e) => e.preventDefault()}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={soc.name}
                 className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition"
               >
