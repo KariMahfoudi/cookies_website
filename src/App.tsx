@@ -18,6 +18,7 @@ import { api, cachedCatalog, cacheCatalog, formatPrice, type CatalogResponse } f
 export const BRAND_CONFIG = {
   name: 'Crave',
   tagline: 'Baked warm, crafted bold',
+  arabicSlogan: 'البنة هي لي تهدر',
   currency: 'DA',
   navLinks: [
     { id: 'featured', label: 'Signature Cookies', active: true },
@@ -577,8 +578,6 @@ export default function App() {
   const [orderSubmitted, setOrderSubmitted] = useState(false);
 
   const activeProduct = PRODUCTS[currentIndex] || PRODUCTS[0];
-  const nextIndex = PRODUCTS.length ? (currentIndex + 1) % PRODUCTS.length : 0;
-  const nextProduct = PRODUCTS[nextIndex];
 
   useEffect(() => {
     setSelectedVariant(
@@ -747,7 +746,7 @@ export default function App() {
       <div
         className="pointer-events-none fixed inset-0 transition-all duration-700"
         style={{
-          background: `radial-gradient(circle at 52% 48%, ${activeSpot}66 0%, ${activeBg}00 68%)`,
+          background: `linear-gradient(rgba(70, 34, 15, .07), rgba(70, 34, 15, .07)), radial-gradient(circle at 52% 48%, ${activeSpot}66 0%, ${activeBg}00 68%)`,
         }}
       />
 
@@ -833,67 +832,12 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="showcase relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            className="showcase relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid items-center"
           >
-            <div className="lg:col-span-4 flex flex-col items-start justify-center space-y-5 order-2 lg:order-3">
-              <div className="flex items-center gap-3">
-                <span className="text-xs uppercase tracking-[0.2em] text-[#60351F]/60 ml-1">
-                  0{currentIndex + 1} / 0{PRODUCTS.length}
-                </span>
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeProduct.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.35 }}
-                  className="space-y-4"
-                >
-                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#60351F]">
-                    {activeProduct.category}
-                  </span>
-                  <h1
-                    lang={isArabicHeading ? 'ar' : undefined}
-                    dir={isArabicHeading ? 'rtl' : undefined}
-                    className={`display-heading text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-tight ${isArabicHeading ? 'arabic-heading' : ''}`}
-                  >
-                    {activeProduct.name}
-                  </h1>
-                  <p className="text-sm sm:text-base text-[#60351F]/75 leading-relaxed max-w-md">
-                    {activeProduct.description}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  onClick={handleAddFeaturedToCart}
-                  className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#60351F] text-[#FFF5D6] font-semibold text-sm hover:scale-[1.02] active:scale-[0.98] transition shadow-xl cursor-pointer"
-                >
-                  <span>{addedFeedback ? 'Added to Box' : 'Order this box'}</span>
-                  <span className="w-8 h-8 rounded-full bg-[#F4CF70] text-[#60351F] flex items-center justify-center">
-                    {addedFeedback ? (
-                      <Check className="w-4 h-4" />
-                    ) : (
-                      <ArrowRight className="w-4 h-4" />
-                    )}
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => setActiveView('customize')}
-                  disabled={!canCustomize}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#F3C677]/50 bg-[#F4CF70]/15 text-[#60351F] hover:bg-[#F4CF70] hover:text-[#241309] font-semibold text-sm transition cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  Customize Cookies
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
+            <div className="showcase-visual flex flex-col items-center justify-center">
+              <p className="display-heading arabic-heading hero-slogan" lang="ar" dir="rtl">
+                {BRAND_CONFIG.arabicSlogan}
+              </p>
               <div className="cookie-stage relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[410px] xl:h-[410px] flex items-center justify-center">
                 <button onClick={handlePrev} aria-label="Previous cookie" className="carousel-arrow carousel-prev"><ChevronLeft size={20} /></button>
                 <AnimatePresence custom={direction} mode="wait">
@@ -931,18 +875,47 @@ export default function App() {
                 {activeProduct.subtitle} — {BRAND_CONFIG.tagline}
               </p>
             </div>
+            <div className="showcase-details">
+              <div className="showcase-info flex flex-col items-start justify-center space-y-5">
+              <div className="flex items-center gap-3">
+                <span className="text-xs uppercase tracking-[0.2em] text-[#60351F]/60 ml-1">
+                  0{currentIndex + 1} / 0{PRODUCTS.length}
+                </span>
+              </div>
 
-            <div className="lg:col-span-3 flex flex-col items-start justify-between space-y-6 order-3 lg:order-1">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeProduct.id}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -16 }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
                   transition={{ duration: 0.35 }}
-                  className="space-y-5 w-full"
+                  className="space-y-4"
                 >
-                  <div>
+                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#60351F]">
+                    {activeProduct.category}
+                  </span>
+                  <h1
+                    lang={isArabicHeading ? 'ar' : undefined}
+                    dir={isArabicHeading ? 'rtl' : undefined}
+                    className={`display-heading product-title font-bold ${isArabicHeading ? 'arabic-heading' : ''}`}
+                  >
+                    {activeProduct.name}
+                  </h1>
+                  <p className="text-sm sm:text-base text-[#60351F]/75 leading-relaxed max-w-md">
+                    {activeProduct.description}
+                  </p>
+                  {activeProduct.details && <div className="product-details">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.18em]">Details</h2>
+                    <p className="text-sm sm:text-base text-[#60351F]/75 leading-relaxed max-w-md">{activeProduct.details}</p>
+                  </div>}
+                </motion.div>
+              </AnimatePresence>
+              </div>
+              <div className="showcase-purchase">
+                <AnimatePresence mode="wait">
+                  <motion.div key={activeProduct.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.35 }}>
+                    <div>
                     <div className="text-4xl sm:text-5xl font-bold tracking-tight">
                       {formatPrice(activeProduct.price)}
                     </div>
@@ -952,7 +925,12 @@ export default function App() {
                       </div>
                     )}
                   </div>
+                  </motion.div>
+                </AnimatePresence>
 
+              </div>
+              <AnimatePresence mode="wait">
+                <motion.div key={activeProduct.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.35 }}>
                   {activeProduct.variants && activeProduct.variants.length > 0 && (
                     <div className="space-y-2.5">
                       <p className="text-xs uppercase tracking-[0.18em] text-[#60351F]/70">
@@ -980,32 +958,30 @@ export default function App() {
                   )}
                 </motion.div>
               </AnimatePresence>
-
-              {nextProduct && (
+              <div className="showcase-actions">
                 <button
-                  onClick={handleNext}
-                  aria-label={`Next flavor: ${nextProduct.subtitle}`}
-                  className="group flex items-center gap-3 p-2.5 pr-4 rounded-2xl bg-[#63351D]/10 hover:bg-[#63351D]/18 backdrop-blur-md border border-[#63351D]/15 transition self-end cursor-pointer"
+                  onClick={() => setActiveView('customize')}
+                  disabled={!canCustomize}
+                  aria-label="Customize Cookies"
+                  className="customize-quick inline-flex items-center rounded-full border border-[#F3C677]/50 bg-[#F4CF70]/15 text-[#60351F] hover:bg-[#F4CF70] hover:text-[#241309] font-semibold text-sm transition cursor-pointer"
                 >
-                  <div className="w-14 h-14 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <CookieVisual
-                      imageSrc={nextProduct.thumbnail || nextProduct.image}
-                      alt={nextProduct.subtitle}
-                      visualConfig={nextProduct.visualConfig}
-                      isThumbnail
-                      className="w-12 h-12 drop-shadow-md"
-                    />
-                  </div>
-                  <div className="text-left">
-                    <span className="block text-[10px] uppercase tracking-widest text-[#60351F]">
-                      Next Flavor
-                    </span>
-                    <span className="block text-xs font-semibold text-[#60351F]">
-                      {nextProduct.subtitle}
-                    </span>
-                  </div>
+                  <Sparkles className="w-4 h-4" />
+                  <span className="customize-label">Customize Cookies</span>
                 </button>
-              )}
+                <button
+                  onClick={handleAddFeaturedToCart}
+                  className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#60351F] text-[#FFF5D6] font-semibold text-sm hover:scale-[1.02] active:scale-[0.98] transition shadow-xl cursor-pointer"
+                >
+                  <span>{addedFeedback ? 'Added to Box' : 'Order this box'}</span>
+                  <span className="w-8 h-8 rounded-full bg-[#F4CF70] text-[#60351F] flex items-center justify-center">
+                    {addedFeedback ? (
+                      <Check className="w-4 h-4" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4" />
+                    )}
+                  </span>
+                </button>
+              </div>
             </div>
           </motion.main>
         )}

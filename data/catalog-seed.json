@@ -3,9 +3,9 @@
     {
       "id": "CLASIC",
       "category": "Signature Bake",
-      "name": "البنةهي لي تهدر",
-      "subtitle": "CLASIC",
-      "description": "CLASIC.",
+      "name": "Classic cookie",
+      "subtitle": "Chocolate chip",
+      "description": "A buttery chocolate-chip cookie with golden edges and a soft, chewy middle.",
       "price": 40.5,
       "previousPrice": 50.5,
       "backgroundColor": "#FFF1C5",
@@ -29,7 +29,8 @@
         "chunkFill": "#2C150C",
         "chunkHighlight": "#5A311E",
         "drizzleFill": "#E59A3C"
-      }
+      },
+      "details": "Chocolate pieces are scattered through the dough for a rich cocoa bite. Enjoy it warm for a softer center or cooled for a firmer crunch."
     },
     {
       "id": "DOUBLE-CHOCO",

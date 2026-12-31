@@ -48,6 +48,33 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   line-height: 1.55;
   letter-spacing: normal;
 }
+.hero-slogan {
+  font-size: clamp(1.75rem, 3.2vw, 2.9rem);
+  text-align: center;
+  margin-bottom: .25rem;
+}
+.product-title {
+  font-size: clamp(2.65rem, 4.5vw, 4.65rem);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+}
+.product-title.arabic-heading { line-height: 1.55; letter-spacing: normal; }
+.product-details { display: grid; gap: .4rem; }
+.customize-quick { padding: .65rem; gap: 0; }
+.customize-label {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width .25s ease, opacity .2s ease, margin-left .25s ease;
+}
+.customize-quick:hover .customize-label,
+.customize-quick:focus-visible .customize-label {
+  max-width: 12rem;
+  opacity: 1;
+  margin-left: .5rem;
+}
 .storefront::before {
   content: "";
   position: fixed;
@@ -58,6 +85,33 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .cookie-stage { isolation: isolate; }
 .cookie-stage > div { position: relative; }
+.showcase {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(3rem, 6vw, 7rem);
+}
+.showcase-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+@media (min-width: 901px) {
+  .showcase-details { padding-left: clamp(2rem, 4vw, 5rem); }
+}
+.showcase-purchase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+.showcase-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
 .carousel-arrow {
   position: absolute;
   top: 50%;
@@ -76,6 +130,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .carousel-prev { left: -48px; }
 .carousel-next { right: -48px; }
 .site-footer { border-top: 1px solid rgba(96, 53, 31, .14); }
+@media (max-width: 900px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+    justify-items: center;
+  }
+  .showcase-details { width: 100%; max-width: 36rem; }
+}
 @media (max-width: 640px) {
   .brand-caption { display: none; }
   .brand-wordmark { width: 83px; }

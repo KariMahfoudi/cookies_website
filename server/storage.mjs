@@ -60,6 +60,13 @@ export function readCatalog() {
     saved.revision++;
     writeJson(catalogFile, saved);
   }
+  const classic = saved.catalog.cookies.find(item => item.id === 'CLASIC');
+  if (classic && classic.description === 'CLASIC.' && /\p{Script=Arabic}/u.test(classic.name)) {
+    const template = JSON.parse(fs.readFileSync(seedFile, 'utf8')).cookies.find(item => item.id === 'CLASIC');
+    for (const key of ['name', 'subtitle', 'description', 'details']) classic[key] = template[key];
+    saved.revision++;
+    writeJson(catalogFile, saved);
+  }
   return saved;
 }
 

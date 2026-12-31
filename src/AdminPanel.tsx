@@ -96,6 +96,7 @@ function ItemEditor({ group, item, onClose, onSave, busy, serverError }: {
               {field('subtitle', 'Display subtitle')}
               {field('category', 'Category')}
               {field('description', 'Description', { multiline: true })}
+              {field('details', 'Additional details', { multiline: true })}
               {field('previousPrice', 'Previous price (optional)', { number: true })}
               {field('variantLabel', 'Box option label')}
               <label className="admin-field"><span>Box options</span><input value={variants} onChange={e => setVariants(e.target.value)} required /><small>Separate options with commas.</small></label>
