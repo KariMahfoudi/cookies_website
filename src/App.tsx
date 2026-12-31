@@ -17,13 +17,12 @@ import { api, cachedCatalog, cacheCatalog, formatPrice, type CatalogResponse } f
 
 export const BRAND_CONFIG = {
   name: 'Crave',
-  tagline: 'Baked warm, crafted bold',
-  arabicSlogan: 'البنة هي لي تهدر',
+  tagline: 'Made to be craved',
   currency: 'DA',
   navLinks: [
-    { id: 'featured', label: 'Signature Cookies', active: true },
-    { id: 'catalog', label: 'All Cookies', active: false },
-    { id: 'customize', label: 'Customize Cookies', active: false },
+    { id: 'featured', label: 'Home', active: true },
+    { id: 'catalog', label: 'Menu', active: false },
+    { id: 'customize', label: 'Customize', active: false },
   ],
   socials: [
     {
@@ -278,7 +277,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -18 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-28 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      className="customizer-view relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-28 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
     >
       <div className="lg:col-span-5 flex flex-col items-center justify-center text-center">
         <div className="w-full flex items-center justify-between mb-2">
@@ -751,7 +750,7 @@ export default function App() {
       />
 
       <header className="site-header fixed top-0 left-0 right-0 z-30 px-5 sm:px-10 py-4">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+        <div className="header-inner max-w-[1440px] mx-auto flex items-center justify-between gap-4">
           <button
             onClick={() => setActiveView('featured')}
             aria-label={BRAND_CONFIG.name}
@@ -763,11 +762,12 @@ export default function App() {
             </span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FFF8DE]/85 backdrop-blur-xl border border-[#63351D]/15 shadow-lg">
+          <nav className="site-nav" aria-label="Main navigation">
             {BRAND_CONFIG.navLinks.map((link) => {
               const isActive =
-                (link.id === 'featured' && activeView === 'featured') ||
-                (link.id === 'customize' && activeView === 'customize');
+                (link.id === 'featured' && activeView === 'featured' && !isCatalogOpen) ||
+                (link.id === 'catalog' && isCatalogOpen) ||
+                (link.id === 'customize' && activeView === 'customize' && !isCatalogOpen);
               return (
                 <button
                   key={link.id}
@@ -779,11 +779,8 @@ export default function App() {
                     }
                   }}
                   disabled={link.id === 'customize' && !canCustomize}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#F4CF70] text-[#2B170A] font-semibold shadow-sm'
-                      : 'text-[#60351F]/80 hover:text-[#60351F] hover:bg-[#63351D]/10'
-                  }`}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`site-nav-link ${isActive ? 'is-active' : ''}`}
                 >
                   {link.label}
                 </button>
@@ -792,16 +789,6 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <button
-              onClick={() =>
-                setActiveView((v) => (v === 'customize' ? 'featured' : 'customize'))
-              }
-              disabled={!canCustomize && activeView !== 'customize'}
-              className="md:hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4CF70] text-[#2B170A] shadow cursor-pointer"
-            >
-              {activeView === 'customize' ? 'Showcase' : 'Customize'}
-            </button>
-
             <button
               onClick={() => setIsCartOpen(true)}
               aria-label="Open shopping bag"
@@ -835,8 +822,8 @@ export default function App() {
             className="showcase relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid items-center"
           >
             <div className="showcase-visual flex flex-col items-center justify-center">
-              <p className="display-heading arabic-heading hero-slogan" lang="ar" dir="rtl">
-                {BRAND_CONFIG.arabicSlogan}
+              <p className="display-heading hero-slogan" lang="en">
+                {BRAND_CONFIG.tagline}
               </p>
               <div className="cookie-stage relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[410px] xl:h-[410px] flex items-center justify-center">
                 <button onClick={handlePrev} aria-label="Previous cookie" className="carousel-arrow carousel-prev"><ChevronLeft size={20} /></button>
@@ -872,7 +859,7 @@ export default function App() {
               </div>
 
               <p className="text-xs sm:text-sm tracking-wide text-[#60351F]/75 text-center mt-2">
-                {activeProduct.subtitle} — {BRAND_CONFIG.tagline}
+                {activeProduct.subtitle}
               </p>
             </div>
             <div className="showcase-details">
@@ -970,7 +957,7 @@ export default function App() {
                 </button>
                 <button
                   onClick={handleAddFeaturedToCart}
-                  className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#60351F] text-[#FFF5D6] font-semibold text-sm hover:scale-[1.02] active:scale-[0.98] transition shadow-xl cursor-pointer"
+                  className="order-cta inline-flex items-center gap-3 rounded-full bg-[#60351F] text-[#FFF5D6] font-semibold hover:scale-[1.02] active:scale-[0.98] transition shadow-xl cursor-pointer"
                 >
                   <span>{addedFeedback ? 'Added to Box' : 'Order this box'}</span>
                   <span className="w-8 h-8 rounded-full bg-[#F4CF70] text-[#60351F] flex items-center justify-center">

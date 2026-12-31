@@ -6,8 +6,8 @@
       "name": "Classic cookie",
       "subtitle": "Chocolate chip",
       "description": "A buttery chocolate-chip cookie with golden edges and a soft, chewy middle.",
-      "price": 40.5,
-      "previousPrice": 50.5,
+      "price": 45,
+      "previousPrice": 55,
       "backgroundColor": "#FFF1C5",
       "spotlightColor": "#F6CF6B",
       "accentColor": "#F3C677",
@@ -38,8 +38,8 @@
       "name": "Dark Cookies",
       "subtitle": "Midnight Fudge Cookie",
       "description": "Dutch-processed black cocoa dough packed with molten milk chocolate chunks and finished with flaky Maldon sea salt crystals.",
-      "price": 40.75,
-      "previousPrice": 50.75,
+      "price": 47.5,
+      "previousPrice": 57.5,
       "backgroundColor": "#F4E4C9",
       "spotlightColor": "#CFAF80",
       "accentColor": "#F3C677",
@@ -100,8 +100,8 @@
       "name": "Roasted crunch, pure silk",
       "subtitle": "Pistachio White Gold",
       "description": "Toasted Sicilian pistachio butter cookie loaded with caramelized white chocolate chunks and crushed emerald pistachio nibs.",
-      "price": 50.25,
-      "previousPrice": 60.25,
+      "price": 52.5,
+      "previousPrice": 62.5,
       "backgroundColor": "#F0EAC9",
       "spotlightColor": "#C6CB85",
       "accentColor": "#E5F2C9",
@@ -141,7 +141,7 @@
       "id": "dough-double-cocoa",
       "name": "Dark",
       "note": "Rich Dutch-process chocolate",
-      "price": 30.25,
+      "price": 32.5,
       "doughFill": "#33211B",
       "doughHighlight": "#54382F",
       "doughShadow": "#170D0A",
@@ -151,7 +151,7 @@
       "id": "dough-red-velvet",
       "name": "Red Velvet",
       "note": "Silky cocoa & buttermilk",
-      "price": 30.5,
+      "price": 35,
       "doughFill": "#8E2434",
       "doughHighlight": "#BA3C4F",
       "doughShadow": "#52111B",
@@ -161,7 +161,7 @@
       "id": "dough-pistachio",
       "name": "Pistachio",
       "note": "Sicilian pistachio paste dough",
-      "price": 30.75,
+      "price": 37.5,
       "doughFill": "#8FA36E",
       "doughHighlight": "#B4C793",
       "doughShadow": "#55663C",
@@ -201,7 +201,7 @@
       "id": "choc-white-",
       "name": "White choco",
       "note": "Caramelized blonde white choc",
-      "price": 10.25,
+      "price": 12.5,
       "chunkFill": "#F5E6CC",
       "chunkHighlight": "#FFFDF9",
       "image": "https://palmaryfood.com/wp-content/uploads/2024/06/tablette12.png"
@@ -217,13 +217,13 @@
     {
       "id": "top-nutella",
       "name": "morjan clasic",
-      "price": 10.25,
+      "price": 12.5,
       "drizzleFill": "#4A2514"
     },
     {
       "id": "top-lotus",
       "name": "morjan white",
-      "price": 10.25,
+      "price": 12.5,
       "drizzleFill": "#C97B36"
     },
     {
@@ -235,7 +235,7 @@
     {
       "id": "top-pistachio-cream",
       "name": "Pistachio Cream ",
-      "price": 10.5,
+      "price": 15,
       "drizzleFill": "#7BA05B"
     }
   ]

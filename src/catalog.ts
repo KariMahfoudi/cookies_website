@@ -6,7 +6,7 @@ export type CatalogResponse = { revision: number; catalog: Catalog };
 export const initialCatalog: Catalog = seed;
 export const groups: Group[] = ['cookies', 'doughs', 'chocolates', 'toppings'];
 export function formatPrice(value: number): string {
-  const amount = Number(value).toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+  const amount = Number(value).toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
   return amount + ' DA';
 }
 const cacheKey = 'crave-public-catalog-v2';
