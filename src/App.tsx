@@ -11,11 +11,12 @@ import {
   Check,
   Sparkles,
 } from 'lucide-react';
-import brandLogo from '../pics/image.png';
+import brandLogo from '../pics/crave-wordmark.png';
+import { api, initialCatalog, type CatalogResponse } from './catalog';
 
 
 export const BRAND_CONFIG = {
-  name: 'FUNCHY.',
+  name: 'Crave',
   tagline: 'Baked warm, crafted bold',
   currency: 'دج',
   navLinks: [
@@ -39,212 +40,6 @@ export const BRAND_CONFIG = {
       url: 'https://www.facebook.com/profile.php?id=61597241880512',
       icon: 'facebook',
     },
-  ],
-};
-
-export const PRODUCTS = [
-  {
-    id: 'CLASIC',
-    category: 'Signature Bake',
-    name: 'البنةهي لي تهدر',
-    subtitle: 'CLASIC',
-    description:
-      'CLASIC.',
-    price: 4.5,
-    previousPrice: 5.5,
-    backgroundColor: '#5B3118',
-    spotlightColor: '#D98642',
-    accentColor: '#F3C677',
-    textColor: '#FFF9F2',
-    shadowColor: 'rgba(26, 11, 4, 0.72)',
-    variantLabel: 'Select box',
-    variants: ['1 pc', '4 pcs', '6 pcs'],
-    defaultVariant: '4 pcs',
-    image: '',
-    thumbnail: '',
-    visualConfig: {
-      doughFill: '#C98A4B',
-      doughHighlight: '#E6AF72',
-      doughShadow: '#7A471E',
-      chunkFill: '#2C150C',
-      chunkHighlight: '#5A311E',
-      drizzleFill: '#E59A3C',
-    },
-  },
-  {
-    id: 'DOUBLE CHOCO',
-    category: 'Double Cocoa',
-    name: 'DaRK COOKIES',
-    subtitle: 'Midnight Fudge Cookie',
-    description:
-      'Dutch-processed black cocoa dough packed with molten milk chocolate chunks and finished with flaky Maldon sea salt crystals.',
-    price: 4.75,
-    previousPrice: 5.75,
-    backgroundColor: '#1E1614',
-    spotlightColor: '#593A30',
-    accentColor: '#F3C677',
-    textColor: '#FFF9F2',
-    shadowColor: 'rgba(8, 4, 3, 0.85)',
-    variantLabel: 'Select box',
-    variants: ['1 pc', '4 pcs', '6 pcs'],
-    defaultVariant: '4 pcs',
-    image: '',
-    thumbnail: '',
-    visualConfig: {
-      doughFill: '#2E1E19',
-      doughHighlight: '#4E352D',
-      doughShadow: '#160D0B',
-      chunkFill: '#120907',
-      chunkHighlight: '#3B221B',
-      drizzleFill: '#8B5A3C',
-    },
-  },
-  {
-    id: 'red-velvet-cream',
-    category: 'Limited Batch',
-    name: 'RED VELTED',
-    subtitle: 'Red Velvet Lava',
-    description:
-      'Crimson cocoa cookie dough studded with creamy white chocolate drops and a warm vanilla bean cheesecake center.',
-    price: 5.0,
-    previousPrice: 6.0,
-    backgroundColor: '#5C1924',
-    spotlightColor: '#C44558',
-    accentColor: '#FFD6DC',
-    textColor: '#FFF9F2',
-    shadowColor: 'rgba(32, 6, 11, 0.75)',
-    variantLabel: 'Select box',
-    variants: ['1 pc', '4 pcs', '6 pcs'],
-    defaultVariant: '4 pcs',
-    image: '',
-    thumbnail: '',
-    visualConfig: {
-      doughFill: '#8E2434',
-      doughHighlight: '#BA3C4F',
-      doughShadow: '#52111B',
-      chunkFill: '#FFF6E8',
-      chunkHighlight: '#FFFFFF',
-      drizzleFill: '#F5E6D3',
-    },
-  },
-  {
-    id: 'pistachio-white-choc',
-    category: 'Artisan Reserve',
-    name: 'Roasted crunch, pure silk',
-    subtitle: 'Pistachio White Gold',
-    description:
-      'Toasted Sicilian pistachio butter cookie loaded with caramelized white chocolate chunks and crushed emerald pistachio nibs.',
-    price: 5.25,
-    previousPrice: 6.25,
-    backgroundColor: '#2B3A26',
-    spotlightColor: '#6D8C5E',
-    accentColor: '#E5F2C9',
-    textColor: '#FFF9F2',
-    shadowColor: 'rgba(12, 20, 10, 0.78)',
-    variantLabel: 'Select box',
-    variants: ['1 pc', '4 pcs', '6 pcs'],
-    defaultVariant: '4 pcs',
-    image: '',
-    thumbnail: '',
-    visualConfig: {
-      doughFill: '#96A876',
-      doughHighlight: '#B8C998',
-      doughShadow: '#5B6B42',
-      chunkFill: '#F7E9CE',
-      chunkHighlight: '#FFFDF8',
-      drizzleFill: '#6B8E4E',
-    },
-  },
-];
-
-export const CUSTOMIZER_CONFIG = {
-  doughs: [
-    {
-      id: 'dough-brown-butter',
-      name: 'Classic',
-      note: 'Toasted nutty vanilla dough',
-      price: 3.0,
-      doughFill: '#C98A4B',
-      doughHighlight: '#E6AF72',
-      doughShadow: '#7A471E',
-      image: '',
-    },
-    {
-      id: 'dough-double-cocoa',
-      name: 'Dark',
-      note: 'Rich Dutch-process chocolate',
-      price: 3.25,
-      doughFill: '#33211B',
-      doughHighlight: '#54382F',
-      doughShadow: '#170D0A',
-      image: '',
-    },
-    {
-      id: 'dough-red-velvet',
-      name: 'Red Velvet',
-      note: 'Silky cocoa & buttermilk',
-      price: 3.5,
-      doughFill: '#8E2434',
-      doughHighlight: '#BA3C4F',
-      doughShadow: '#52111B',
-      image: '',
-    },
-    {
-      id: 'dough-pistachio',
-      name: 'Pistachio',
-      note: 'Sicilian pistachio paste dough',
-      price: 3.75,
-      doughFill: '#8FA36E',
-      doughHighlight: '#B4C793',
-      doughShadow: '#55663C',
-      image: '',
-    },
-    {
-      id: 'dough-oat-honey',
-      name: 'penat butter',
-      note: 'Crisp toasted oats & cinnamon',
-      price: 3.0,
-      doughFill: '#D49E59',
-      doughHighlight: '#EBC084',
-      doughShadow: '#875B25',
-      image: '',
-    },
-  ],
-  chocolates: [
-    {
-      id: 'choc-dark-70',
-      name: 'moment dark',
-      note: 'Bold bittersweet chunks',
-      price: 1.0,
-      chunkFill: '#24110A',
-      chunkHighlight: '#4E2A1C',
-      image: 'https://palmaryfood.com/wp-content/uploads/2024/06/tablette7.png',
-    },
-    {
-      id: 'choc-milk-creamy',
-      name: 'Milk Choco',
-      note: 'Smooth Swiss milk pools',
-      price: 1.0,
-      chunkFill: '#5C331E',
-      chunkHighlight: '#854E32',
-      image: 'https://palmaryfood.com/wp-content/uploads/2024/06/tablette8.png',
-    },
-    {
-      id: 'choc-white-',
-      name: 'White choco',
-      note: 'Caramelized blonde white choc',
-      price: 1.25,
-      chunkFill: '#F5E6CC',
-      chunkHighlight: '#FFFDF9',
-      image: 'https://palmaryfood.com/wp-content/uploads/2024/06/tablette12.png',
-    },
-  ],
-  toppings: [
-    { id: 'top-maldon', name: 'salt', price: 0.0, drizzleFill: '#FFFFFF' },
-    { id: 'top-nutella', name: 'morjan clasic', price: 1.25, drizzleFill: '#4A2514' },
-    { id: 'top-lotus', name: 'morjan white', price: 1.25, drizzleFill: '#C97B36' },
-    { id: 'top-pecan', name: 'caremel tofia', price: 1.0, drizzleFill: '#8C4E27' },
-    { id: 'top-pistachio-cream', name: 'Pistachio Cream ', price: 1.5, drizzleFill: '#7BA05B' },
   ],
 };
 
@@ -391,23 +186,23 @@ function SocialIcon({ type }) {
   }
 }
 
-function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
+function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerConfig }) {
   const validDoughs = useMemo(
-    () => CUSTOMIZER_CONFIG.doughs.filter((d) => d && d.id),
-    []
+    () => customizerConfig.doughs.filter((d) => d && d.id),
+    [customizerConfig]
   );
   const validChocs = useMemo(
-    () => CUSTOMIZER_CONFIG.chocolates.filter((c) => c && c.id),
-    []
+    () => customizerConfig.chocolates.filter((c) => c && c.id),
+    [customizerConfig]
   );
   const validToppings = useMemo(
-    () => CUSTOMIZER_CONFIG.toppings.filter((t) => t && t.id),
-    []
+    () => customizerConfig.toppings.filter((t) => t && t.id),
+    [customizerConfig]
   );
 
   const [selectedDough, setSelectedDough] = useState(validDoughs[0]);
   const [selectedChoc, setSelectedChoc] = useState(validChocs[0]);
-  const [selectedToppings, setSelectedToppings] = useState([validToppings[0]]);
+  const [selectedToppings, setSelectedToppings] = useState(validToppings.length ? [validToppings[0]] : []);
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
 
@@ -487,12 +282,12 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
         <div className="w-full flex items-center justify-between mb-2">
           <button
             onClick={onBackToShowcase}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest px-3.5 py-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 transition cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest px-3.5 py-2 rounded-full border border-[#63351D]/20 bg-[#63351D]/5 hover:bg-[#63351D]/15 transition cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             Back to Showcase
           </button>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-[#F3C677]/20 text-[#F3C677] border border-[#F3C677]/30">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-[#F4CF70]/20 text-[#60351F] border border-[#F3C677]/30">
             <Sparkles className="w-3.5 h-3.5" />
             Live Cookie Lab
           </span>
@@ -516,13 +311,13 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
         </motion.div>
 
         <div className="max-w-sm">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#F3C677] mb-1">
+          <p className="text-xs uppercase tracking-[0.22em] text-[#60351F] mb-1">
             Your Custom Recipe
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
             {selectedDough?.name}
           </h2>
-          <p className="text-sm text-white/75 mt-1">
+          <p className="text-sm text-[#60351F]/75 mt-1">
             With {selectedChoc?.name}
             {selectedToppings.length > 0
               ? ` + ${selectedToppings.map((t) => t.name).join(', ')}`
@@ -531,18 +326,18 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
         </div>
       </div>
 
-      <div className="lg:col-span-7 bg-black/30 backdrop-blur-xl border border-white/15 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
+      <div className="lg:col-span-7 bg-[#63351D]/5 backdrop-blur-xl border border-[#63351D]/15 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#F3C677] text-[#2B170A] text-xs font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-[#F4CF70] text-[#2B170A] text-xs font-bold flex items-center justify-center">
                 1
               </span>
               <h3 className="text-sm sm:text-base font-semibold tracking-wide uppercase">
                 Choose Cookie Dough
               </h3>
             </div>
-            <span className="text-xs text-white/60">Scroll horizontally →</span>
+            <span className="text-xs text-[#60351F]/60">Scroll horizontally →</span>
           </div>
 
           <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
@@ -554,11 +349,11 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
                   onClick={() => setSelectedDough(dough)}
                   className={`snap-start shrink-0 w-40 sm:w-44 p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-[#F3C677]/20 border-[#F3C677] shadow-[0_0_24px_rgba(243,198,119,0.25)] scale-[1.02]'
-                      : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/25'
+                      ? 'bg-[#F4CF70]/20 border-[#F3C677] shadow-[0_0_24px_rgba(243,198,119,0.25)] scale-[1.02]'
+                      : 'bg-[#63351D]/5 border-[#63351D]/10 hover:bg-[#63351D]/10 hover:border-[#63351D]/25'
                   }`}
                 >
-                  <div className="w-full h-20 rounded-xl bg-black/25 mb-2.5 flex items-center justify-center overflow-hidden p-2 relative">
+                  <div className="w-full h-20 rounded-xl bg-[#FFF8DE]/85 mb-2.5 flex items-center justify-center overflow-hidden p-2 relative">
                     <CookieVisual
                       imageSrc={dough.image}
                       alt={dough.name}
@@ -573,15 +368,15 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
                       className="w-16 h-16"
                     />
                     {isSelected && (
-                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#F3C677] text-[#2B170A] flex items-center justify-center">
+                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#F4CF70] text-[#2B170A] flex items-center justify-center">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </span>
                     )}
                   </div>
                   <div>
                     <p className="text-sm font-semibold leading-snug">{dough.name}</p>
-                    <p className="text-[11px] text-white/65 line-clamp-1 mt-0.5">{dough.note}</p>
-                    <p className="text-xs font-semibold text-[#F3C677] mt-1.5">
+                    <p className="text-[11px] text-[#60351F]/65 line-clamp-1 mt-0.5">{dough.note}</p>
+                    <p className="text-xs font-semibold text-[#60351F] mt-1.5">
                       {BRAND_CONFIG.currency}
                       {(Number(dough.price) || 0).toFixed(2)}
                     </p>
@@ -595,14 +390,14 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#F3C677] text-[#2B170A] text-xs font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-[#F4CF70] text-[#2B170A] text-xs font-bold flex items-center justify-center">
                 2
               </span>
               <h3 className="text-sm sm:text-base font-semibold tracking-wide uppercase">
                 Choose Chocolate Melt
               </h3>
             </div>
-            <span className="text-xs text-white/60">Scroll horizontally →</span>
+            <span className="text-xs text-[#60351F]/60">Scroll horizontally →</span>
           </div>
 
           <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
@@ -614,11 +409,11 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
                   onClick={() => setSelectedChoc(choc)}
                   className={`snap-start shrink-0 w-40 sm:w-44 p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-[#F3C677]/20 border-[#F3C677] shadow-[0_0_24px_rgba(243,198,119,0.25)] scale-[1.02]'
-                      : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/25'
+                      ? 'bg-[#F4CF70]/20 border-[#F3C677] shadow-[0_0_24px_rgba(243,198,119,0.25)] scale-[1.02]'
+                      : 'bg-[#63351D]/5 border-[#63351D]/10 hover:bg-[#63351D]/10 hover:border-[#63351D]/25'
                   }`}
                 >
-                  <div className="w-full h-16 rounded-xl bg-black/25 mb-2.5 flex items-center justify-center overflow-hidden p-2 relative">
+                  <div className="w-full h-16 rounded-xl bg-[#FFF8DE]/85 mb-2.5 flex items-center justify-center overflow-hidden p-2 relative">
                     {choc.image ? (
                       <img
                         src={choc.image}
@@ -627,22 +422,22 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
                       />
                     ) : (
                       <div
-                        className="w-11 h-11 rounded-2xl rotate-12 shadow-lg border border-white/15"
+                        className="w-11 h-11 rounded-2xl rotate-12 shadow-lg border border-[#63351D]/15"
                         style={{
                           background: `linear-gradient(135deg, ${choc.chunkHighlight}, ${choc.chunkFill})`,
                         }}
                       />
                     )}
                     {isSelected && (
-                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#F3C677] text-[#2B170A] flex items-center justify-center">
+                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#F4CF70] text-[#2B170A] flex items-center justify-center">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </span>
                     )}
                   </div>
                   <div>
                     <p className="text-sm font-semibold leading-snug">{choc.name}</p>
-                    <p className="text-[11px] text-white/65 line-clamp-1 mt-0.5">{choc.note}</p>
-                    <p className="text-xs font-semibold text-[#F3C677] mt-1.5">
+                    <p className="text-[11px] text-[#60351F]/65 line-clamp-1 mt-0.5">{choc.note}</p>
+                    <p className="text-xs font-semibold text-[#60351F] mt-1.5">
                       +{BRAND_CONFIG.currency}
                       {(Number(choc.price) || 0).toFixed(2)}
                     </p>
@@ -656,14 +451,14 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#F3C677] text-[#2B170A] text-xs font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-[#F4CF70] text-[#2B170A] text-xs font-bold flex items-center justify-center">
                 3
               </span>
               <h3 className="text-sm sm:text-base font-semibold tracking-wide uppercase">
                 Add Extra Toppings
               </h3>
             </div>
-            <span className="text-xs text-white/60">Pick as many as you want</span>
+            <span className="text-xs text-[#60351F]/60">Pick as many as you want</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -675,23 +470,23 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
                   onClick={() => toggleTopping(top)}
                   className={`px-3.5 py-2.5 rounded-xl border flex items-center justify-between transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#F3C677]/20 border-[#F3C677] text-white'
-                      : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
+                      ? 'bg-[#F4CF70]/20 border-[#F3C677] text-[#60351F]'
+                      : 'bg-[#63351D]/5 border-[#63351D]/10 text-[#60351F]/80 hover:bg-[#63351D]/10'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 text-sm font-medium">
                     <span
                       className={`w-5 h-5 rounded-md flex items-center justify-center border transition ${
                         active
-                          ? 'bg-[#F3C677] border-[#F3C677] text-[#2B170A]'
-                          : 'border-white/30 bg-transparent'
+                          ? 'bg-[#F4CF70] border-[#F3C677] text-[#2B170A]'
+                          : 'border-[#63351D]/30 bg-transparent'
                       }`}
                     >
                       {active ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <Plus className="w-3 h-3" />}
                     </span>
                     {top.name}
                   </span>
-                  <span className="text-xs font-semibold text-[#F3C677]">
+                  <span className="text-xs font-semibold text-[#60351F]">
                     +{BRAND_CONFIG.currency}
                     {(Number(top.price) || 0).toFixed(2)}
                   </span>
@@ -701,12 +496,12 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
           </div>
         </div>
 
-        <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+        <div className="pt-3 border-t border-[#63351D]/15 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center bg-black/35 border border-white/15 rounded-full px-2 py-1">
+            <div className="flex items-center bg-[#63351D]/5 border border-[#63351D]/15 rounded-full px-2 py-1">
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-full hover:bg-[#63351D]/10 flex items-center justify-center cursor-pointer"
                 aria-label="Decrease quantity"
               >
                 <Minus className="w-4 h-4" />
@@ -714,7 +509,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
               <span className="w-8 text-center font-semibold text-sm">{quantity}</span>
               <button
                 onClick={() => setQuantity((q) => q + 1)}
-                className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-full hover:bg-[#63351D]/10 flex items-center justify-center cursor-pointer"
                 aria-label="Increase quantity"
               >
                 <Plus className="w-4 h-4" />
@@ -722,8 +517,8 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
             </div>
 
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-white/60">Total</p>
-              <p className="text-2xl font-bold text-[#F3C677]">
+              <p className="text-[11px] uppercase tracking-wider text-[#60351F]/60">Total</p>
+              <p className="text-2xl font-bold text-[#60351F]">
                 {BRAND_CONFIG.currency}
                 {(unitPrice * quantity).toFixed(2)}
               </p>
@@ -732,7 +527,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
 
           <button
             onClick={handleBuildOrder}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F3C677] text-[#2B170A] font-semibold text-sm hover:brightness-105 active:scale-[0.98] transition shadow-[0_12px_30px_rgba(243,198,119,0.35)] cursor-pointer"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F4CF70] text-[#2B170A] font-semibold text-sm hover:brightness-105 active:scale-[0.98] transition shadow-[0_12px_30px_rgba(243,198,119,0.35)] cursor-pointer"
           >
             {justAdded ? (
               <>
@@ -753,6 +548,14 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
 }
 
 export default function App() {
+  const [catalog, setCatalog] = useState(initialCatalog);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const PRODUCTS = catalog.cookies;
+  useEffect(() => {
+    api<CatalogResponse>('/api/catalog')
+      .then(result => { setCatalog(result.catalog); setCatalogStatus('ready'); })
+      .catch(() => setCatalogStatus('error'));
+  }, []);
   const [activeView, setActiveView] = useState('featured');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -772,7 +575,7 @@ export default function App() {
   const [orderSubmitted, setOrderSubmitted] = useState(false);
 
   const activeProduct = PRODUCTS[currentIndex] || PRODUCTS[0];
-  const nextIndex = (currentIndex + 1) % PRODUCTS.length;
+  const nextIndex = PRODUCTS.length ? (currentIndex + 1) % PRODUCTS.length : 0;
   const nextProduct = PRODUCTS[nextIndex];
 
   useEffect(() => {
@@ -783,13 +586,13 @@ export default function App() {
 
   const handleNext = useCallback(() => {
     setDirection(1);
-    setCurrentIndex((prev) => (prev + 1) % PRODUCTS.length);
-  }, []);
+    setCurrentIndex((prev) => PRODUCTS.length ? (prev + 1) % PRODUCTS.length : 0);
+  }, [PRODUCTS.length]);
 
   const handlePrev = useCallback(() => {
     setDirection(-1);
-    setCurrentIndex((prev) => (prev - 1 + PRODUCTS.length) % PRODUCTS.length);
-  }, []);
+    setCurrentIndex((prev) => PRODUCTS.length ? (prev - 1 + PRODUCTS.length) % PRODUCTS.length : 0);
+  }, [PRODUCTS.length]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -914,12 +717,21 @@ export default function App() {
     }),
   };
 
+  if (catalogStatus !== 'ready' || !activeProduct) {
+    return <main className="catalog-message">
+      <h1>Crave Cookies</h1>
+      <p>{catalogStatus === 'loading' ? 'Loading the menu…' : catalogStatus === 'error' ? 'The menu is temporarily unavailable.' : 'No cookies are on the menu yet.'}</p>
+      {catalogStatus === 'error' && <button onClick={() => window.location.reload()}>Try again</button>}
+      <a href="/admin">Owner dashboard</a>
+    </main>;
+  }
+  const canCustomize = catalog.doughs.length > 0 && catalog.chocolates.length > 0;
   const activeBg =
-    activeView === 'customize' ? '#3B2010' : activeProduct.backgroundColor;
+    activeView === 'customize' ? '#FFF1C5' : activeProduct.backgroundColor;
   const activeSpot =
-    activeView === 'customize' ? '#B86E32' : activeProduct.spotlightColor;
+    activeView === 'customize' ? '#F6CF6B' : activeProduct.spotlightColor;
   const activeText =
-    activeView === 'customize' ? '#FFF9F2' : activeProduct.textColor;
+    activeView === 'customize' ? '#592F1B' : activeProduct.textColor;
 
   return (
     <div
@@ -927,8 +739,7 @@ export default function App() {
       style={{
         backgroundColor: activeBg,
         color: activeText,
-        fontFamily:
-          "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+        fontFamily: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       }}
     >
       <div
@@ -938,24 +749,20 @@ export default function App() {
         }}
       />
 
-      <header className="fixed top-0 left-0 right-0 z-30 px-5 sm:px-10 py-5">
+      <header className="site-header fixed top-0 left-0 right-0 z-30 px-5 sm:px-10 py-4">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
           <button
             onClick={() => setActiveView('featured')}
             aria-label={BRAND_CONFIG.name}
             className="flex items-center group cursor-pointer"
           >
-            <span className="h-10 w-24 sm:h-11 sm:w-28 rounded-xl overflow-hidden border border-white/20 shadow-lg group-hover:scale-105 transition flex items-center justify-center">
-              <img
-                src={brandLogo}
-                alt={BRAND_CONFIG.name}
-                className="w-full h-full object-cover object-[50%_54%] select-none pointer-events-none"
-                draggable={false}
-              />
+            <span className="brand-lockup">
+              <img src={brandLogo} alt={BRAND_CONFIG.name} className="brand-wordmark" draggable={false} />
+              <span className="brand-caption">COOKIE STUDIO</span>
             </span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/25 backdrop-blur-xl border border-white/15 shadow-lg">
+          <nav className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FFF8DE]/85 backdrop-blur-xl border border-[#63351D]/15 shadow-lg">
             {BRAND_CONFIG.navLinks.map((link) => {
               const isActive =
                 (link.id === 'featured' && activeView === 'featured') ||
@@ -966,14 +773,15 @@ export default function App() {
                   onClick={() => {
                     if (link.id === 'catalog') {
                       setIsCatalogOpen(true);
-                    } else {
+                    } else if (link.id !== 'customize' || canCustomize) {
                       setActiveView(link.id);
                     }
                   }}
+                  disabled={link.id === 'customize' && !canCustomize}
                   className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#F3C677] text-[#2B170A] font-semibold shadow-sm'
-                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                      ? 'bg-[#F4CF70] text-[#2B170A] font-semibold shadow-sm'
+                      : 'text-[#60351F]/80 hover:text-[#60351F] hover:bg-[#63351D]/10'
                   }`}
                 >
                   {link.label}
@@ -987,7 +795,8 @@ export default function App() {
               onClick={() =>
                 setActiveView((v) => (v === 'customize' ? 'featured' : 'customize'))
               }
-              className="md:hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F3C677] text-[#2B170A] shadow cursor-pointer"
+              disabled={!canCustomize && activeView !== 'customize'}
+              className="md:hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4CF70] text-[#2B170A] shadow cursor-pointer"
             >
               {activeView === 'customize' ? 'Showcase' : 'Customize'}
             </button>
@@ -995,11 +804,11 @@ export default function App() {
             <button
               onClick={() => setIsCartOpen(true)}
               aria-label="Open shopping bag"
-              className="relative w-10 h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center transition cursor-pointer"
+              className="relative w-10 h-10 rounded-full bg-[#63351D]/12 hover:bg-[#63351D]/20 backdrop-blur-md border border-[#63351D]/20 flex items-center justify-center transition cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               {totalCartItems > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#F3C677] text-[#2B170A] text-[11px] font-bold flex items-center justify-center shadow">
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#F4CF70] text-[#2B170A] text-[11px] font-bold flex items-center justify-center shadow">
                   {totalCartItems}
                 </span>
               )}
@@ -1013,6 +822,7 @@ export default function App() {
           <CookieCustomizerView
             onAddCustomToCart={handleAddCustomToCart}
             onBackToShowcase={() => setActiveView('featured')}
+            customizerConfig={catalog}
           />
         ) : (
           <motion.main
@@ -1021,25 +831,25 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            className="showcase relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
             <div className="lg:col-span-4 flex flex-col items-start justify-center space-y-5 order-2 lg:order-1">
               <div className="flex items-center gap-3">
                 <button
                   onClick={handlePrev}
                   aria-label="Previous cookie"
-                  className="w-10 h-10 rounded-full border border-white/25 bg-white/5 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[#63351D]/25 bg-[#63351D]/5 hover:bg-[#63351D]/15 flex items-center justify-center transition cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={handleNext}
                   aria-label="Next cookie"
-                  className="w-10 h-10 rounded-full border border-white/25 bg-white/5 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[#63351D]/25 bg-[#63351D]/5 hover:bg-[#63351D]/15 flex items-center justify-center transition cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
-                <span className="text-xs uppercase tracking-[0.2em] text-white/60 ml-1">
+                <span className="text-xs uppercase tracking-[0.2em] text-[#60351F]/60 ml-1">
                   0{currentIndex + 1} / 0{PRODUCTS.length}
                 </span>
               </div>
@@ -1053,13 +863,13 @@ export default function App() {
                   transition={{ duration: 0.35 }}
                   className="space-y-4"
                 >
-                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#F3C677]">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#60351F]">
                     {activeProduct.category}
                   </span>
-                  <h1 className="text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-tight">
+                  <h1 className="display-heading text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-tight">
                     {activeProduct.name}
                   </h1>
-                  <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-md">
+                  <p className="text-sm sm:text-base text-[#60351F]/75 leading-relaxed max-w-md">
                     {activeProduct.description}
                   </p>
                 </motion.div>
@@ -1068,10 +878,10 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   onClick={handleAddFeaturedToCart}
-                  className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white text-[#241309] font-semibold text-sm hover:scale-[1.02] active:scale-[0.98] transition shadow-xl cursor-pointer"
+                  className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#60351F] text-[#FFF5D6] font-semibold text-sm hover:scale-[1.02] active:scale-[0.98] transition shadow-xl cursor-pointer"
                 >
                   <span>{addedFeedback ? 'Added to Box' : 'Order this box'}</span>
-                  <span className="w-8 h-8 rounded-full bg-[#241309] text-white flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-full bg-[#F4CF70] text-[#60351F] flex items-center justify-center">
                     {addedFeedback ? (
                       <Check className="w-4 h-4" />
                     ) : (
@@ -1082,7 +892,8 @@ export default function App() {
 
                 <button
                   onClick={() => setActiveView('customize')}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#F3C677]/50 bg-[#F3C677]/15 text-[#F3C677] hover:bg-[#F3C677] hover:text-[#241309] font-semibold text-sm transition cursor-pointer"
+                  disabled={!canCustomize}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#F3C677]/50 bg-[#F4CF70]/15 text-[#60351F] hover:bg-[#F4CF70] hover:text-[#241309] font-semibold text-sm transition cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   Customize Cookies
@@ -1091,7 +902,7 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[410px] xl:h-[410px] flex items-center justify-center">
+              <div className="cookie-stage relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[410px] xl:h-[410px] flex items-center justify-center">
                 <AnimatePresence custom={direction} mode="wait">
                   <motion.div
                     key={activeProduct.id}
@@ -1122,7 +933,7 @@ export default function App() {
                 </AnimatePresence>
               </div>
 
-              <p className="text-xs sm:text-sm tracking-wide text-white/75 text-center mt-2">
+              <p className="text-xs sm:text-sm tracking-wide text-[#60351F]/75 text-center mt-2">
                 {activeProduct.subtitle} — {BRAND_CONFIG.tagline}
               </p>
             </div>
@@ -1143,7 +954,7 @@ export default function App() {
                       {activeProduct.price.toFixed(2)}
                     </div>
                     {activeProduct.previousPrice && (
-                      <div className="text-xl sm:text-2xl text-white/45 line-through font-medium mt-0.5">
+                      <div className="text-xl sm:text-2xl text-[#60351F]/45 line-through font-medium mt-0.5">
                         {BRAND_CONFIG.currency}
                         {activeProduct.previousPrice.toFixed(2)}
                       </div>
@@ -1152,7 +963,7 @@ export default function App() {
 
                   {activeProduct.variants && activeProduct.variants.length > 0 && (
                     <div className="space-y-2.5">
-                      <p className="text-xs uppercase tracking-[0.18em] text-white/70">
+                      <p className="text-xs uppercase tracking-[0.18em] text-[#60351F]/70">
                         {activeProduct.variantLabel || 'Select option'}
                       </p>
                       <div className="flex lg:justify-end gap-2.5">
@@ -1164,8 +975,8 @@ export default function App() {
                               onClick={() => setSelectedVariant(variant)}
                               className={`min-w-[48px] h-11 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                                 isSelected
-                                  ? 'bg-white text-[#241309] border-white shadow-lg scale-105'
-                                  : 'bg-white/5 text-white/85 border-white/25 hover:bg-white/15'
+                                  ? 'bg-[#60351F] text-[#FFF5D6] border-[#60351F] shadow-lg scale-105'
+                                  : 'bg-[#63351D]/5 text-[#60351F]/85 border-[#63351D]/25 hover:bg-[#63351D]/15'
                               }`}
                             >
                               {variant}
@@ -1182,7 +993,7 @@ export default function App() {
                 <button
                   onClick={handleNext}
                   aria-label={`Next flavor: ${nextProduct.subtitle}`}
-                  className="group flex items-center gap-3 p-2.5 pr-4 rounded-2xl bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/15 transition self-end cursor-pointer"
+                  className="group flex items-center gap-3 p-2.5 pr-4 rounded-2xl bg-[#63351D]/10 hover:bg-[#63351D]/18 backdrop-blur-md border border-[#63351D]/15 transition self-end cursor-pointer"
                 >
                   <div className="w-14 h-14 flex items-center justify-center group-hover:scale-110 transition-transform">
                     <CookieVisual
@@ -1194,10 +1005,10 @@ export default function App() {
                     />
                   </div>
                   <div className="text-left">
-                    <span className="block text-[10px] uppercase tracking-widest text-[#F3C677]">
+                    <span className="block text-[10px] uppercase tracking-widest text-[#60351F]">
                       Next Flavor
                     </span>
-                    <span className="block text-xs font-semibold text-white">
+                    <span className="block text-xs font-semibold text-[#60351F]">
                       {nextProduct.subtitle}
                     </span>
                   </div>
@@ -1208,9 +1019,9 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      <footer className="relative z-20 px-5 sm:px-10 py-5">
+      <footer className="site-footer relative z-20 px-5 sm:px-10 py-5">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4 text-white/75">
+          <div className="flex items-center gap-4 text-[#60351F]/75">
             {BRAND_CONFIG.socials.map((soc) => (
               <a
                 key={soc.name}
@@ -1218,13 +1029,14 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={soc.name}
-                className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition"
+                className="w-8 h-8 rounded-full hover:bg-[#63351D]/15 flex items-center justify-center transition"
               >
                 <SocialIcon type={soc.icon} />
               </a>
             ))}
           </div>
 
+          <a href="/admin" className="text-xs font-semibold underline underline-offset-4">Owner dashboard</a>
           {activeView === 'featured' && (
             <div className="flex items-center gap-2">
               {PRODUCTS.map((prod, idx) => (
@@ -1237,8 +1049,8 @@ export default function App() {
                   aria-label={`Select ${prod.subtitle}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     idx === currentIndex
-                      ? 'w-7 bg-[#F3C677]'
-                      : 'w-2 bg-white/35 hover:bg-white/60'
+                      ? 'w-7 bg-[#F4CF70]'
+                      : 'w-2 bg-[#63351D]/35 hover:bg-[#63351D]/60'
                   }`}
                 />
               ))}
@@ -1261,18 +1073,18 @@ export default function App() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl bg-[#24140C] border border-white/15 rounded-3xl p-6 sm:p-8 text-white shadow-2xl max-h-[85vh] overflow-y-auto"
+              className="w-full max-w-4xl bg-[#FFF4D2] border border-[#63351D]/15 rounded-3xl p-6 sm:p-8 text-[#60351F] shadow-2xl max-h-[85vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#F3C677]">
+                  <p className="text-xs uppercase tracking-widest text-[#60351F]">
                     Freshly Baked Daily
                   </p>
                   <h2 className="text-2xl font-bold">All Signature Cookies</h2>
                 </div>
                 <button
                   onClick={() => setIsCatalogOpen(false)}
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#63351D]/10 hover:bg-[#63351D]/20 flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1288,7 +1100,7 @@ export default function App() {
                       setActiveView('featured');
                       setIsCatalogOpen(false);
                     }}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/12 border border-white/10 text-left transition cursor-pointer"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#63351D]/5 hover:bg-[#63351D]/12 border border-[#63351D]/10 text-left transition cursor-pointer"
                   >
                     <CookieVisual
                       imageSrc={prod.image}
@@ -1298,11 +1110,11 @@ export default function App() {
                       className="w-20 h-20 shrink-0"
                     />
                     <div className="flex-1">
-                      <span className="text-[11px] uppercase tracking-wider text-[#F3C677]">
+                      <span className="text-[11px] uppercase tracking-wider text-[#60351F]">
                         {prod.category}
                       </span>
                       <h3 className="font-semibold text-base">{prod.subtitle}</h3>
-                      <p className="text-xs text-white/65 line-clamp-2 mt-0.5">
+                      <p className="text-xs text-[#60351F]/65 line-clamp-2 mt-0.5">
                         {prod.description}
                       </p>
                       <p className="text-sm font-bold mt-2">
@@ -1333,10 +1145,10 @@ export default function App() {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[#1F120B] border-l border-white/15 h-full p-6 flex flex-col justify-between text-white shadow-2xl"
+              className="w-full max-w-md bg-[#FFF4D2] border-l border-[#63351D]/15 h-full p-6 flex flex-col justify-between text-[#60351F] shadow-2xl"
             >
               <div>
-                <div className="flex items-center justify-between pb-4 border-b border-white/15">
+                <div className="flex items-center justify-between pb-4 border-b border-[#63351D]/15">
                   <h2 className="text-lg font-bold tracking-wide">
                     {isCheckingOut
                       ? 'Delivery Details'
@@ -1348,7 +1160,7 @@ export default function App() {
                       setIsCheckingOut(false);
                       setPhoneError('');
                     }}
-                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-[#63351D]/10 hover:bg-[#63351D]/20 flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1356,15 +1168,16 @@ export default function App() {
 
                 {cart.length === 0 ? (
                   <div className="py-16 text-center space-y-3">
-                    <p className="text-white/65 text-sm">
+                    <p className="text-[#60351F]/65 text-sm">
                       Your cookie box is currently empty.
                     </p>
                     <button
                       onClick={() => {
                         setIsCartOpen(false);
-                        setActiveView('customize');
+                        if (canCustomize) setActiveView('customize');
                       }}
-                      className="px-5 py-2.5 rounded-full bg-[#F3C677] text-[#241309] text-xs font-semibold cursor-pointer"
+                      disabled={!canCustomize}
+                      className="px-5 py-2.5 rounded-full bg-[#F4CF70] text-[#241309] text-xs font-semibold cursor-pointer"
                     >
                       Build a Custom Cookie
                     </button>
@@ -1379,7 +1192,7 @@ export default function App() {
                     <input
                       type="hidden"
                       name="_subject"
-                      value={`New FUNCHY Cookie Order from ${customerName || 'Customer'}`}
+                      value={`New Crave Cookie Order from ${customerName || 'Customer'}`}
                     />
                     <input type="hidden" name="_template" value="table" />
                     <input
@@ -1394,7 +1207,7 @@ export default function App() {
                     />
 
                     <div>
-                      <label className="block text-xs uppercase tracking-wider text-white/75 mb-1">
+                      <label className="block text-xs uppercase tracking-wider text-[#60351F]/75 mb-1">
                         Full Name *
                       </label>
                       <input
@@ -1404,12 +1217,12 @@ export default function App() {
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="e.g., Rafik Benali"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#F3C677]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#63351D]/10 border border-[#63351D]/15 text-sm text-[#60351F] placeholder:text-[#60351F]/40 focus:outline-none focus:border-[#F3C677]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs uppercase tracking-wider text-white/75 mb-1">
+                      <label className="block text-xs uppercase tracking-wider text-[#60351F]/75 mb-1">
                         Phone Number (Algeria) *
                       </label>
                       <input
@@ -1422,10 +1235,10 @@ export default function App() {
                           if (phoneError) setPhoneError('');
                         }}
                         placeholder="05XX XX XX XX / 06XX / 07XX"
-                        className={`w-full px-3.5 py-2.5 rounded-xl bg-white/10 border text-sm text-white placeholder:text-white/40 focus:outline-none ${
+                        className={`w-full px-3.5 py-2.5 rounded-xl bg-[#63351D]/10 border text-sm text-[#60351F] placeholder:text-[#60351F]/40 focus:outline-none ${
                           phoneError
                             ? 'border-red-400 focus:border-red-400'
-                            : 'border-white/15 focus:border-[#F3C677]'
+                            : 'border-[#63351D]/15 focus:border-[#F3C677]'
                         }`}
                       />
                       {phoneError && (
@@ -1436,7 +1249,7 @@ export default function App() {
                     </div>
 
                     <div>
-                      <label className="block text-xs uppercase tracking-wider text-white/75 mb-1">
+                      <label className="block text-xs uppercase tracking-wider text-[#60351F]/75 mb-1">
                         Location / Address *
                       </label>
                       <input
@@ -1446,12 +1259,12 @@ export default function App() {
                         value={customerLocation}
                         onChange={(e) => setCustomerLocation(e.target.value)}
                         placeholder="e.g., Annaba - Centre Ville"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#F3C677]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#63351D]/10 border border-[#63351D]/15 text-sm text-[#60351F] placeholder:text-[#60351F]/40 focus:outline-none focus:border-[#F3C677]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs uppercase tracking-wider text-white/75 mb-1">
+                      <label className="block text-xs uppercase tracking-wider text-[#60351F]/75 mb-1">
                         More Details (Optional)
                       </label>
                       <textarea
@@ -1460,15 +1273,15 @@ export default function App() {
                         value={customerDetails}
                         onChange={(e) => setCustomerDetails(e.target.value)}
                         placeholder="Delivery instructions, gift note, preferred time..."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#F3C677] resize-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#63351D]/10 border border-[#63351D]/15 text-sm text-[#60351F] placeholder:text-[#60351F]/40 focus:outline-none focus:border-[#F3C677] resize-none"
                       />
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between text-sm">
-                      <span className="text-white/75">
+                    <div className="p-3 rounded-2xl bg-[#63351D]/5 border border-[#63351D]/10 flex items-center justify-between text-sm">
+                      <span className="text-[#60351F]/75">
                         Total ({totalCartItems} {totalCartItems === 1 ? 'item' : 'items'})
                       </span>
-                      <span className="font-bold text-[#F3C677]">
+                      <span className="font-bold text-[#60351F]">
                         {BRAND_CONFIG.currency}
                         {totalCartPrice.toFixed(2)}
                       </span>
@@ -1481,13 +1294,13 @@ export default function App() {
                           setIsCheckingOut(false);
                           setPhoneError('');
                         }}
-                        className="px-4 py-3 rounded-full border border-white/20 text-xs font-semibold hover:bg-white/10 transition cursor-pointer"
+                        className="px-4 py-3 rounded-full border border-[#63351D]/20 text-xs font-semibold hover:bg-[#63351D]/10 transition cursor-pointer"
                       >
                         Back
                       </button>
                       <button
                         type="submit"
-                        className="flex-1 py-3 rounded-full bg-[#F3C677] text-[#241309] font-semibold text-sm hover:brightness-105 transition cursor-pointer"
+                        className="flex-1 py-3 rounded-full bg-[#F4CF70] text-[#241309] font-semibold text-sm hover:brightness-105 transition cursor-pointer"
                       >
                         {orderSubmitted ? 'Sending Order...' : 'Confirm & Send Order'}
                       </button>
@@ -1498,7 +1311,7 @@ export default function App() {
                     {cart.map((item) => (
                       <div
                         key={item.key}
-                        className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10"
+                        className="flex items-center gap-3 p-3 rounded-2xl bg-[#63351D]/5 border border-[#63351D]/10"
                       >
                         <CookieVisual
                           imageSrc={item.image}
@@ -1511,18 +1324,18 @@ export default function App() {
                           <h4 className="text-sm font-semibold truncate">
                             {item.name}
                           </h4>
-                          <p className="text-xs text-white/60 truncate">
+                          <p className="text-xs text-[#60351F]/60 truncate">
                             {item.variant}
                           </p>
-                          <p className="text-xs font-semibold text-[#F3C677] mt-1">
+                          <p className="text-xs font-semibold text-[#60351F] mt-1">
                             {BRAND_CONFIG.currency}
                             {(item.price * item.quantity).toFixed(2)}
                           </p>
                         </div>
-                        <div className="flex items-center gap-1.5 bg-black/30 rounded-full px-2 py-1">
+                        <div className="flex items-center gap-1.5 bg-[#63351D]/5 rounded-full px-2 py-1">
                           <button
                             onClick={() => updateCartQty(item.key, -1)}
-                            className="w-6 h-6 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                            className="w-6 h-6 rounded-full hover:bg-[#63351D]/10 flex items-center justify-center cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -1531,7 +1344,7 @@ export default function App() {
                           </span>
                           <button
                             onClick={() => updateCartQty(item.key, 1)}
-                            className="w-6 h-6 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                            className="w-6 h-6 rounded-full hover:bg-[#63351D]/10 flex items-center justify-center cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -1543,17 +1356,17 @@ export default function App() {
               </div>
 
               {cart.length > 0 && !isCheckingOut && (
-                <div className="pt-4 border-t border-white/15 space-y-4">
+                <div className="pt-4 border-t border-[#63351D]/15 space-y-4">
                   <div className="flex items-center justify-between text-base font-bold">
                     <span>Subtotal</span>
-                    <span className="text-[#F3C677]">
+                    <span className="text-[#60351F]">
                       {BRAND_CONFIG.currency}
                       {totalCartPrice.toFixed(2)}
                     </span>
                   </div>
                   <button
                     onClick={() => setIsCheckingOut(true)}
-                    className="w-full py-3.5 rounded-full bg-[#F3C677] text-[#241309] font-semibold text-sm hover:brightness-105 transition cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-[#F4CF70] text-[#241309] font-semibold text-sm hover:brightness-105 transition cursor-pointer"
                   >
                     Checkout Warm Box
                   </button>

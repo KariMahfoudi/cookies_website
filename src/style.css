@@ -1,1 +1,58 @@
 @import "tailwindcss";
+
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #60351f;
+  background: #fff1c5;
+  font-synthesis: none;
+}
+html, body, #root { min-height: 100%; margin: 0; }
+body { min-width: 320px; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #8a4925;
+  outline-offset: 3px;
+}
+.site-header {
+  background: rgba(255, 245, 208, .88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(96, 53, 31, .14);
+}
+.brand-lockup { display: flex; align-items: center; gap: 13px; }
+.brand-wordmark { width: 100px; height: auto; display: block; }
+.brand-caption {
+  border-left: 1px solid rgba(96, 53, 31, .3);
+  padding-left: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  line-height: 1.5;
+  max-width: 65px;
+  text-align: left;
+}
+.display-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #592f1b;
+}
+.cookie-stage { isolation: isolate; }
+.cookie-stage::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  border-radius: 50%;
+  z-index: -1;
+  background: #f8d879 url("../pics/butter-texture.png") center / cover;
+  border: 1px solid rgba(150, 91, 30, .15);
+  box-shadow: inset 0 0 32px rgba(166, 102, 26, .12), 0 22px 55px rgba(116, 69, 24, .16);
+}
+.cookie-stage > div { position: relative; }
+.site-footer { border-top: 1px solid rgba(96, 53, 31, .14); }
+@media (max-width: 640px) {
+  .brand-caption { display: none; }
+  .brand-wordmark { width: 83px; }
+  .showcase { padding-top: 7rem; }
+  .cookie-stage::before { inset: -3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

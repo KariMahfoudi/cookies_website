@@ -1,0 +1,241 @@
+{
+  "cookies": [
+    {
+      "id": "CLASIC",
+      "category": "Signature Bake",
+      "name": "البنةهي لي تهدر",
+      "subtitle": "CLASIC",
+      "description": "CLASIC.",
+      "price": 4.5,
+      "previousPrice": 5.5,
+      "backgroundColor": "#FFF1C5",
+      "spotlightColor": "#F6CF6B",
+      "accentColor": "#F3C677",
+      "textColor": "#592F1B",
+      "shadowColor": "rgba(26, 11, 4, 0.72)",
+      "variantLabel": "Select box",
+      "variants": [
+        "1 pc",
+        "4 pcs",
+        "6 pcs"
+      ],
+      "defaultVariant": "4 pcs",
+      "image": "",
+      "thumbnail": "",
+      "visualConfig": {
+        "doughFill": "#C98A4B",
+        "doughHighlight": "#E6AF72",
+        "doughShadow": "#7A471E",
+        "chunkFill": "#2C150C",
+        "chunkHighlight": "#5A311E",
+        "drizzleFill": "#E59A3C"
+      }
+    },
+    {
+      "id": "DOUBLE-CHOCO",
+      "category": "Double Cocoa",
+      "name": "DaRK COOKIES",
+      "subtitle": "Midnight Fudge Cookie",
+      "description": "Dutch-processed black cocoa dough packed with molten milk chocolate chunks and finished with flaky Maldon sea salt crystals.",
+      "price": 4.75,
+      "previousPrice": 5.75,
+      "backgroundColor": "#F4E4C9",
+      "spotlightColor": "#CFAF80",
+      "accentColor": "#F3C677",
+      "textColor": "#592F1B",
+      "shadowColor": "rgba(8, 4, 3, 0.85)",
+      "variantLabel": "Select box",
+      "variants": [
+        "1 pc",
+        "4 pcs",
+        "6 pcs"
+      ],
+      "defaultVariant": "4 pcs",
+      "image": "",
+      "thumbnail": "",
+      "visualConfig": {
+        "doughFill": "#2E1E19",
+        "doughHighlight": "#4E352D",
+        "doughShadow": "#160D0B",
+        "chunkFill": "#120907",
+        "chunkHighlight": "#3B221B",
+        "drizzleFill": "#8B5A3C"
+      }
+    },
+    {
+      "id": "red-velvet-cream",
+      "category": "Limited Batch",
+      "name": "RED VELTED",
+      "subtitle": "Red Velvet Lava",
+      "description": "Crimson cocoa cookie dough studded with creamy white chocolate drops and a warm vanilla bean cheesecake center.",
+      "price": 5,
+      "previousPrice": 6,
+      "backgroundColor": "#FBE3D8",
+      "spotlightColor": "#EEB2A0",
+      "accentColor": "#FFD6DC",
+      "textColor": "#592F1B",
+      "shadowColor": "rgba(32, 6, 11, 0.75)",
+      "variantLabel": "Select box",
+      "variants": [
+        "1 pc",
+        "4 pcs",
+        "6 pcs"
+      ],
+      "defaultVariant": "4 pcs",
+      "image": "",
+      "thumbnail": "",
+      "visualConfig": {
+        "doughFill": "#8E2434",
+        "doughHighlight": "#BA3C4F",
+        "doughShadow": "#52111B",
+        "chunkFill": "#FFF6E8",
+        "chunkHighlight": "#FFFFFF",
+        "drizzleFill": "#F5E6D3"
+      }
+    },
+    {
+      "id": "pistachio-white-choc",
+      "category": "Artisan Reserve",
+      "name": "Roasted crunch, pure silk",
+      "subtitle": "Pistachio White Gold",
+      "description": "Toasted Sicilian pistachio butter cookie loaded with caramelized white chocolate chunks and crushed emerald pistachio nibs.",
+      "price": 5.25,
+      "previousPrice": 6.25,
+      "backgroundColor": "#F0EAC9",
+      "spotlightColor": "#C6CB85",
+      "accentColor": "#E5F2C9",
+      "textColor": "#592F1B",
+      "shadowColor": "rgba(12, 20, 10, 0.78)",
+      "variantLabel": "Select box",
+      "variants": [
+        "1 pc",
+        "4 pcs",
+        "6 pcs"
+      ],
+      "defaultVariant": "4 pcs",
+      "image": "",
+      "thumbnail": "",
+      "visualConfig": {
+        "doughFill": "#96A876",
+        "doughHighlight": "#B8C998",
+        "doughShadow": "#5B6B42",
+        "chunkFill": "#F7E9CE",
+        "chunkHighlight": "#FFFDF8",
+        "drizzleFill": "#6B8E4E"
+      }
+    }
+  ],
+  "doughs": [
+    {
+      "id": "dough-brown-butter",
+      "name": "Classic",
+      "note": "Toasted nutty vanilla dough",
+      "price": 3,
+      "doughFill": "#C98A4B",
+      "doughHighlight": "#E6AF72",
+      "doughShadow": "#7A471E",
+      "image": ""
+    },
+    {
+      "id": "dough-double-cocoa",
+      "name": "Dark",
+      "note": "Rich Dutch-process chocolate",
+      "price": 3.25,
+      "doughFill": "#33211B",
+      "doughHighlight": "#54382F",
+      "doughShadow": "#170D0A",
+      "image": ""
+    },
+    {
+      "id": "dough-red-velvet",
+      "name": "Red Velvet",
+      "note": "Silky cocoa & buttermilk",
+      "price": 3.5,
+      "doughFill": "#8E2434",
+      "doughHighlight": "#BA3C4F",
+      "doughShadow": "#52111B",
+      "image": ""
+    },
+    {
+      "id": "dough-pistachio",
+      "name": "Pistachio",
+      "note": "Sicilian pistachio paste dough",
+      "price": 3.75,
+      "doughFill": "#8FA36E",
+      "doughHighlight": "#B4C793",
+      "doughShadow": "#55663C",
+      "image": ""
+    },
+    {
+      "id": "dough-oat-honey",
+      "name": "penat butter",
+      "note": "Crisp toasted oats & cinnamon",
+      "price": 3,
+      "doughFill": "#D49E59",
+      "doughHighlight": "#EBC084",
+      "doughShadow": "#875B25",
+      "image": ""
+    }
+  ],
+  "chocolates": [
+    {
+      "id": "choc-dark-70",
+      "name": "moment dark",
+      "note": "Bold bittersweet chunks",
+      "price": 1,
+      "chunkFill": "#24110A",
+      "chunkHighlight": "#4E2A1C",
+      "image": "https://palmaryfood.com/wp-content/uploads/2024/06/tablette7.png"
+    },
+    {
+      "id": "choc-milk-creamy",
+      "name": "Milk Choco",
+      "note": "Smooth Swiss milk pools",
+      "price": 1,
+      "chunkFill": "#5C331E",
+      "chunkHighlight": "#854E32",
+      "image": "https://palmaryfood.com/wp-content/uploads/2024/06/tablette8.png"
+    },
+    {
+      "id": "choc-white-",
+      "name": "White choco",
+      "note": "Caramelized blonde white choc",
+      "price": 1.25,
+      "chunkFill": "#F5E6CC",
+      "chunkHighlight": "#FFFDF9",
+      "image": "https://palmaryfood.com/wp-content/uploads/2024/06/tablette12.png"
+    }
+  ],
+  "toppings": [
+    {
+      "id": "top-maldon",
+      "name": "salt",
+      "price": 0,
+      "drizzleFill": "#FFFFFF"
+    },
+    {
+      "id": "top-nutella",
+      "name": "morjan clasic",
+      "price": 1.25,
+      "drizzleFill": "#4A2514"
+    },
+    {
+      "id": "top-lotus",
+      "name": "morjan white",
+      "price": 1.25,
+      "drizzleFill": "#C97B36"
+    },
+    {
+      "id": "top-pecan",
+      "name": "caremel tofia",
+      "price": 1,
+      "drizzleFill": "#8C4E27"
+    },
+    {
+      "id": "top-pistachio-cream",
+      "name": "Pistachio Cream ",
+      "price": 1.5,
+      "drizzleFill": "#7BA05B"
+    }
+  ]
+}
