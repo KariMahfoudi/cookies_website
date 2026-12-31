@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import brandLogo from '../pics/crave-wordmark.png';
-import { api, initialCatalog, type CatalogResponse } from './catalog';
+import { api, cachedCatalog, cacheCatalog, type CatalogResponse } from './catalog';
 
 
 export const BRAND_CONFIG = {
@@ -548,13 +548,18 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
 }
 
 export default function App() {
-  const [catalog, setCatalog] = useState(initialCatalog);
-  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [catalog, setCatalog] = useState(cachedCatalog);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'offline'>('loading');
   const PRODUCTS = catalog.cookies;
   useEffect(() => {
     api<CatalogResponse>('/api/catalog')
-      .then(result => { setCatalog(result.catalog); setCatalogStatus('ready'); })
-      .catch(() => setCatalogStatus('error'));
+      .then(result => {
+        if (!result.catalog || !['cookies', 'doughs', 'chocolates', 'toppings'].every(key => Array.isArray(result.catalog[key]))) {
+          throw new Error('Invalid catalog response');
+        }
+        setCatalog(result.catalog); cacheCatalog(result.catalog); setCatalogStatus('ready');
+      })
+      .catch(() => setCatalogStatus('offline'));
   }, []);
   const [activeView, setActiveView] = useState('featured');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -717,11 +722,10 @@ export default function App() {
     }),
   };
 
-  if (catalogStatus !== 'ready' || !activeProduct) {
+  if (!activeProduct) {
     return <main className="catalog-message">
       <h1>Crave Cookies</h1>
-      <p>{catalogStatus === 'loading' ? 'Loading the menu…' : catalogStatus === 'error' ? 'The menu is temporarily unavailable.' : 'No cookies are on the menu yet.'}</p>
-      {catalogStatus === 'error' && <button onClick={() => window.location.reload()}>Try again</button>}
+      <p>{catalogStatus === 'loading' ? 'Loading the menu…' : 'No cookies are on the menu yet.'}</p>
       <a href="/admin">Owner dashboard</a>
     </main>;
   }
@@ -1058,6 +1062,10 @@ export default function App() {
           )}
         </div>
       </footer>
+      {catalogStatus === 'offline' && <p className="relative z-20 px-5 pb-3 text-center text-xs">
+        Showing the saved menu. Live updates are unavailable.{' '}
+        <button className="underline" onClick={() => window.location.reload()}>Retry</button>
+      </p>}
 
       <AnimatePresence>
         {isCatalogOpen && (
