@@ -266,13 +266,11 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
       (sum, t) => sum + (Number(t?.price) || 0),
       0
     );
-    return Number(
-      (
-        (Number(selectedDough?.price) || 0) +
+    return Math.round(
+      ((Number(selectedDough?.price) || 0) +
         (Number(selectedChoc?.price) || 0) +
-        toppingsSum
-      ).toFixed(2)
-    );
+        toppingsSum) / 5
+    ) * 5;
   }, [selectedDough, selectedChoc, selectedToppings]);
 
   const liveVisualConfig = useMemo(
