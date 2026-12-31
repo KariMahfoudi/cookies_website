@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Aref Ruqaa";
+  src: url("./fonts/aref-ruqaa-arabic-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   font-family: Inter, "Segoe UI", sans-serif;
   color: #60351f;
@@ -34,24 +42,48 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-family: Georgia, "Times New Roman", serif;
   color: #592f1b;
 }
-.cookie-stage { isolation: isolate; }
-.cookie-stage::before {
-  content: "";
-  position: absolute;
-  inset: -7%;
-  border-radius: 50%;
-  z-index: -1;
-  background: #f8d879 url("../pics/butter-texture.png") center / cover;
-  border: 1px solid rgba(150, 91, 30, .15);
-  box-shadow: inset 0 0 32px rgba(166, 102, 26, .12), 0 22px 55px rgba(116, 69, 24, .16);
+.display-heading.arabic-heading {
+  font-family: "Aref Ruqaa", "Traditional Arabic", serif;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: normal;
 }
+.storefront::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url("../pics/butter-texture.png") center / cover;
+  opacity: .16;
+}
+.cookie-stage { isolation: isolate; }
 .cookie-stage > div { position: relative; }
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #9b6b40;
+  border-radius: 50%;
+  background: #fff5d6;
+  color: #60351f;
+}
+.carousel-arrow:hover { background: #f4cf70; }
+.carousel-prev { left: -48px; }
+.carousel-next { right: -48px; }
 .site-footer { border-top: 1px solid rgba(96, 53, 31, .14); }
 @media (max-width: 640px) {
   .brand-caption { display: none; }
   .brand-wordmark { width: 83px; }
   .showcase { padding-top: 7rem; }
-  .cookie-stage::before { inset: -3%; }
+  .cookie-stage { width: min(68vw, 16rem); height: auto; aspect-ratio: 1; }
+  .carousel-arrow { width: 34px; height: 34px; }
+  .carousel-prev { left: -37px; }
+  .carousel-next { right: -37px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }

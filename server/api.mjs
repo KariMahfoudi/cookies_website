@@ -1,5 +1,5 @@
-import { randomBytes } from 'node:crypto';
-import { ensureOwner, verifyPassword, ownerVersion, readCatalog, saveCatalog } from './storage.mjs';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { ensureOwner, verifyPassword, ownerVersion, readCatalog, saveCatalog, readOrders, writeOrders } from './storage.mjs';
 
 const sessions = new Map();
 const attempts = new Map();
@@ -7,6 +7,41 @@ const lifetime = 8 * 60 * 60 * 1000;
 const cookieName = 'crave_owner';
 const groups = ['cookies', 'doughs', 'chocolates', 'toppings'];
 const hex = /^#[0-9a-f]{6}$/i;
+const orderStatuses = ['Working', 'Delivered', 'Canceled', 'Returned'];
+const orderAttempts = new Map();
+
+function makeOrder(body) {
+  const customer = body?.customer;
+  const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
+  const name = clean(customer?.name, 120);
+  const phone = clean(customer?.phone, 40).replace(/[\s\-().]/g, '');
+  const location = clean(customer?.location, 300);
+  const details = clean(customer?.details, 1000);
+  if (!name || !location || !/^(?:0|\+213|00213)[567]\d{8}$/.test(phone) ||
+      !Array.isArray(body?.items) || !body.items.length || body.items.length > 100) return null;
+  const catalog = readCatalog().catalog;
+  const items = [];
+  for (const entry of body.items) {
+    if (!entry || !Number.isSafeInteger(entry.quantity) || entry.quantity < 1 || entry.quantity > 100) return null;
+    if (entry.custom) {
+      const dough = catalog.doughs.find(x => x.id === entry.custom.dough);
+      const chocolate = catalog.chocolates.find(x => x.id === entry.custom.chocolate);
+      const ids = entry.custom.toppings;
+      if (!dough || !chocolate || !Array.isArray(ids) || ids.length > 50 || new Set(ids).size !== ids.length) return null;
+      const toppings = ids.map(id => catalog.toppings.find(x => x.id === id));
+      if (toppings.some(x => !x)) return null;
+      items.push({ name: 'Custom ' + dough.name, variant: [chocolate.name, ...toppings.map(x => x.name)].join(', '),
+        quantity: entry.quantity, price: Math.round((dough.price + chocolate.price + toppings.reduce((sum, x) => sum + x.price, 0)) * 100) / 100 });
+    } else {
+      const cookie = catalog.cookies.find(x => x.id === entry.id);
+      if (!cookie || !cookie.variants.includes(entry.variant)) return null;
+      items.push({ name: cookie.subtitle || cookie.name, variant: entry.variant, quantity: entry.quantity, price: cookie.price });
+    }
+  }
+  const total = Math.round(items.reduce((sum, x) => sum + x.price * x.quantity, 0) * 100) / 100;
+  return { id: randomUUID(), createdAt: new Date().toISOString(), status: 'Working',
+    customer: { name, phone, location, details }, items, total };
+}
 
 function send(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
@@ -94,11 +129,28 @@ export function createApi() {
     try {
       if (req.method === 'GET' && pathname === '/api/catalog') return send(res, 200, readCatalog());
       if (req.method === 'GET' && pathname === '/api/admin/session') return send(res, 200, { authenticated: authenticated(req) });
+      if (req.method === 'GET' && pathname === '/api/admin/orders') {
+        if (!authenticated(req)) return send(res, 401, { error: 'Please sign in again.' });
+        return send(res, 200, { orders: readOrders() });
+      }
       if (!['POST', 'PUT'].includes(req.method)) return send(res, 404, { error: 'Not found' });
       // JSON and same-origin requests prevent cross-site form submissions.
       const origin = req.headers.origin;
       if (origin && new URL(origin).host !== req.headers.host) return send(res, 403, { error: 'Invalid origin' });
       if (!req.headers['content-type']?.startsWith('application/json')) return send(res, 415, { error: 'JSON required' });
+      if (pathname === '/api/orders' && req.method === 'POST') {
+        const ip = req.socket.remoteAddress || 'unknown';
+        const now = Date.now();
+        const rate = orderAttempts.get(ip);
+        if (rate && rate.until > now && rate.count >= 20) return send(res, 429, { error: 'Too many orders. Please try again later.' });
+        const order = makeOrder(await readBody(req));
+        if (!order) return send(res, 400, { error: 'Order details or menu prices have changed. Please review your box.' });
+        orderAttempts.set(ip, { count: rate && rate.until > now ? rate.count + 1 : 1, until: rate && rate.until > now ? rate.until : now + 600000 });
+        const orders = readOrders();
+        orders.unshift(order);
+        writeOrders(orders);
+        return send(res, 201, { id: order.id, total: order.total });
+      }
       if (pathname === '/api/admin/login' && req.method === 'POST') {
         const ip = req.socket.remoteAddress || 'unknown';
         const now = Date.now();
@@ -117,6 +169,16 @@ export function createApi() {
         return send(res, 200, { authenticated: true });
       }
       if (!authenticated(req)) return send(res, 401, { error: 'Please sign in again.' });
+      if (pathname === '/api/admin/orders' && req.method === 'PUT') {
+        const { id, status } = await readBody(req);
+        if (!orderStatuses.includes(status)) return send(res, 400, { error: 'Invalid order status.' });
+        const orders = readOrders();
+        const order = orders.find(x => x.id === id);
+        if (!order) return send(res, 404, { error: 'Order not found.' });
+        order.status = status;
+        writeOrders(orders);
+        return send(res, 200, { orders });
+      }
       if (pathname === '/api/admin/logout' && req.method === 'POST') {
         sessions.delete(token(req));
         res.setHeader('Set-Cookie', cookie(req, '', 0));

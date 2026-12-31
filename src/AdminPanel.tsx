@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Check, LogOut, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import logo from '../pics/crave-wordmark.png';
-import { api, groups, type Catalog, type CatalogResponse, type Group } from './catalog';
+import { api, groups, formatPrice, type Catalog, type CatalogResponse, type Group } from './catalog';
+import OrdersPanel from './OrdersPanel';
 import './admin.css';
 
 const labels: Record<Group, string> = {
@@ -90,7 +91,7 @@ function ItemEditor({ group, item, onClose, onSave, busy, serverError }: {
         <div className="admin-dialog-body">
           <div className="admin-fields">
             {field('name', 'Name', { required: true })}
-            {field('price', 'Price (دج)', { number: true, required: true })}
+            {field('price', 'Price (DA)', { number: true, required: true })}
             {group === 'cookies' ? <>
               {field('subtitle', 'Display subtitle')}
               {field('category', 'Category')}
@@ -136,6 +137,7 @@ function ItemEditor({ group, item, onClose, onSave, busy, serverError }: {
 }
 
 export default function AdminPanel() {
+  const [section, setSection] = useState<'catalog' | 'orders'>('catalog');
   const [auth, setAuth] = useState<'checking' | 'in' | 'out'>('checking');
   const [password, setPassword] = useState('');
   const [data, setData] = useState<CatalogResponse | null>(null);
@@ -208,6 +210,11 @@ export default function AdminPanel() {
         <button className="admin-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>}
     </main> : <main className="admin-main">
+      <nav className="admin-tabs admin-sections" aria-label="Dashboard sections">
+        <button className={section === 'catalog' ? 'active' : ''} onClick={() => setSection('catalog')}>Menu catalog</button>
+        <button className={section === 'orders' ? 'active' : ''} onClick={() => setSection('orders')}>Orders</button>
+      </nav>
+      {section === 'orders' ? <OrdersPanel /> : <>
       <div className="admin-intro"><p className="admin-eyebrow">Crave management</p><h1>Menu catalog</h1>
         <p>Manage cookies and the ingredients customers can choose.</p></div>
       <nav className="admin-tabs" aria-label="Catalog sections">
@@ -224,7 +231,7 @@ export default function AdminPanel() {
       {!data ? <p>Loading catalog…</p> : <div className="admin-list">
         {items.map(item => <article className="admin-row" key={item.id}>
           <div className="admin-swatch" style={{ background: item.visualConfig?.doughFill || item.doughFill || item.chunkFill || item.drizzleFill || '#F4CF70' }} />
-          <div className="admin-item-info"><h2>{item.name}</h2><p>{item.subtitle || item.note || labels[group]} · {Number(item.price).toFixed(2)} دج</p></div>
+          <div className="admin-item-info"><h2>{item.name}</h2><p>{item.subtitle || item.note || labels[group]} · {formatPrice(item.price)}</p></div>
           <div className="admin-row-actions">
             <button className="admin-secondary" onClick={() => setEditing(item)} disabled={busy}><Pencil size={16} /> Edit</button>
             <button className="admin-delete" onClick={() => setDeleting(item)} disabled={busy} aria-label={'Delete ' + item.name}><Trash2 size={16} /> <span>Delete</span></button>
@@ -232,6 +239,7 @@ export default function AdminPanel() {
         </article>)}
         {!items.length && <div className="admin-empty">No {labels[group].toLowerCase()} found.</div>}
       </div>}
+      </>}
     </main>}
     {editing && <ItemEditor key={editing.id} group={group} item={editing} busy={busy} serverError={error} onClose={() => { setEditing(null); setError(''); }} onSave={saveItem} />}
     {deleting && <div className="admin-overlay"><section className="admin-confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-title">

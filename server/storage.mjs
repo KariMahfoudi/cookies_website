@@ -7,6 +7,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const directory = path.join(root, '.data');
 const authFile = path.join(directory, 'owner.json');
 const catalogFile = path.join(directory, 'catalog.json');
+const ordersFile = path.join(directory, 'orders.json');
 const seedFile = path.join(root, 'data', 'catalog-seed.json');
 
 function writeJson(file, value) {
@@ -45,15 +46,35 @@ export function ownerVersion() {
 
 export function readCatalog() {
   if (!fs.existsSync(catalogFile)) {
-    writeJson(catalogFile, { revision: 1, catalog: JSON.parse(fs.readFileSync(seedFile, 'utf8')) });
+    writeJson(catalogFile, { revision: 1, priceVersion: 2, catalog: JSON.parse(fs.readFileSync(seedFile, 'utf8')) });
   }
-  return JSON.parse(fs.readFileSync(catalogFile, 'utf8'));
+  const saved = JSON.parse(fs.readFileSync(catalogFile, 'utf8'));
+  if (!saved.priceVersion || saved.priceVersion < 2) {
+    for (const items of Object.values(saved.catalog)) for (const item of items) {
+      const convert = value => Math.round((Math.floor(value) * 10 + (value % 1)) * 100) / 100;
+      item.price = convert(item.price);
+      if (typeof item.previousPrice === 'number') item.previousPrice = convert(item.previousPrice);
+      if (item.id === 'DOUBLE-CHOCO' && item.name === 'DaRK COOKIES') item.name = 'Dark Cookies';
+    }
+    saved.priceVersion = 2;
+    saved.revision++;
+    writeJson(catalogFile, saved);
+  }
+  return saved;
 }
 
 export function saveCatalog(catalog, revision) {
   const current = readCatalog();
   if (current.revision !== revision) return null;
-  const next = { revision: revision + 1, catalog };
+  const next = { revision: revision + 1, priceVersion: 2, catalog };
   writeJson(catalogFile, next);
   return next;
+}
+
+export function readOrders() {
+  return fs.existsSync(ordersFile) ? JSON.parse(fs.readFileSync(ordersFile, 'utf8')) : [];
+}
+
+export function writeOrders(orders) {
+  writeJson(ordersFile, orders);
 }

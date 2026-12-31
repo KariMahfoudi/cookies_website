@@ -5,7 +5,11 @@ export type Catalog = Record<Group, any[]>;
 export type CatalogResponse = { revision: number; catalog: Catalog };
 export const initialCatalog: Catalog = seed;
 export const groups: Group[] = ['cookies', 'doughs', 'chocolates', 'toppings'];
-const cacheKey = 'crave-public-catalog-v1';
+export function formatPrice(value: number): string {
+  const amount = Number(value).toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+  return 'DA ' + amount;
+}
+const cacheKey = 'crave-public-catalog-v2';
 
 export function cachedCatalog(): Catalog {
   try {

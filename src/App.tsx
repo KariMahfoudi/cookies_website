@@ -12,13 +12,13 @@ import {
   Sparkles,
 } from 'lucide-react';
 import brandLogo from '../pics/crave-wordmark.png';
-import { api, cachedCatalog, cacheCatalog, type CatalogResponse } from './catalog';
+import { api, cachedCatalog, cacheCatalog, formatPrice, type CatalogResponse } from './catalog';
 
 
 export const BRAND_CONFIG = {
   name: 'Crave',
   tagline: 'Baked warm, crafted bold',
-  currency: 'دج',
+  currency: 'DA',
   navLinks: [
     { id: 'featured', label: 'Signature Cookies', active: true },
     { id: 'catalog', label: 'All Cookies', active: false },
@@ -257,6 +257,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
         .sort()
         .join('-')}`,
       id: 'custom-cookie',
+      custom: { dough: selectedDough.id, chocolate: selectedChoc.id, toppings: selectedToppings.map(t => t.id) },
       name: `Custom ${selectedDough.name}`,
       variant: `${selectedChoc.name} • ${toppingNames}`,
       price: unitPrice,
@@ -377,8 +378,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
                     <p className="text-sm font-semibold leading-snug">{dough.name}</p>
                     <p className="text-[11px] text-[#60351F]/65 line-clamp-1 mt-0.5">{dough.note}</p>
                     <p className="text-xs font-semibold text-[#60351F] mt-1.5">
-                      {BRAND_CONFIG.currency}
-                      {(Number(dough.price) || 0).toFixed(2)}
+                      {formatPrice(Number(dough.price) || 0)}
                     </p>
                   </div>
                 </button>
@@ -438,8 +438,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
                     <p className="text-sm font-semibold leading-snug">{choc.name}</p>
                     <p className="text-[11px] text-[#60351F]/65 line-clamp-1 mt-0.5">{choc.note}</p>
                     <p className="text-xs font-semibold text-[#60351F] mt-1.5">
-                      +{BRAND_CONFIG.currency}
-                      {(Number(choc.price) || 0).toFixed(2)}
+                      +{formatPrice(Number(choc.price) || 0)}
                     </p>
                   </div>
                 </button>
@@ -487,8 +486,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
                     {top.name}
                   </span>
                   <span className="text-xs font-semibold text-[#60351F]">
-                    +{BRAND_CONFIG.currency}
-                    {(Number(top.price) || 0).toFixed(2)}
+                    +{formatPrice(Number(top.price) || 0)}
                   </span>
                 </button>
               );
@@ -519,8 +517,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
             <div>
               <p className="text-[11px] uppercase tracking-wider text-[#60351F]/60">Total</p>
               <p className="text-2xl font-bold text-[#60351F]">
-                {BRAND_CONFIG.currency}
-                {(unitPrice * quantity).toFixed(2)}
+                {formatPrice((unitPrice * quantity))}
               </p>
             </div>
           </div>
@@ -668,26 +665,26 @@ export default function App() {
 
   const algerianPhoneRegex = /^(?:0|\+213|00213)[567]\d{8}$/;
 
-  const formattedOrderSummary = cart
-    .map(
-      (item) =>
-        `${item.quantity}x ${item.name} (${item.variant}) - ${BRAND_CONFIG.currency}${(
-          item.price * item.quantity
-        ).toFixed(2)}`
-    )
-    .join('\n');
-
-  const handleCheckoutSubmit = (e) => {
+  const [checkoutError, setCheckoutError] = useState('');
+  const [orderReceipt, setOrderReceipt] = useState('');
+  const handleCheckoutSubmit = async (e) => {
+    e.preventDefault();
     const cleanedPhone = customerPhone.replace(/[\s\-().]/g, '');
     if (!algerianPhoneRegex.test(cleanedPhone)) {
-      e.preventDefault();
-      setPhoneError(
-        'Please enter a valid Algerian phone number (e.g., 0550123456, 0661..., 0770..., or +213550123456).'
-      );
+      setPhoneError('Please enter a valid Algerian phone number.');
       return;
     }
-    setPhoneError('');
-    setOrderSubmitted(true);
+    setPhoneError(''); setCheckoutError(''); setOrderSubmitted(true);
+    try {
+      const result = await api<{ id: string }>('/api/orders', 'POST', {
+        customer: { name: customerName, phone: cleanedPhone, location: customerLocation, details: customerDetails },
+        items: cart.map(item => ({ id: item.id, variant: item.variant, quantity: item.quantity, custom: item.custom })),
+      });
+      setOrderReceipt(result.id); setCart([]); setIsCheckingOut(false);
+      setCustomerName(''); setCustomerPhone(''); setCustomerLocation(''); setCustomerDetails('');
+    } catch (error: any) {
+      setCheckoutError(error.message || 'Unable to place your order. Please try again.');
+    } finally { setOrderSubmitted(false); }
   };
 
   const heroStageVariants = {
@@ -730,6 +727,7 @@ export default function App() {
     </main>;
   }
   const canCustomize = catalog.doughs.length > 0 && catalog.chocolates.length > 0;
+  const isArabicHeading = /\p{Script=Arabic}/u.test(activeProduct.name);
   const activeBg =
     activeView === 'customize' ? '#FFF1C5' : activeProduct.backgroundColor;
   const activeSpot =
@@ -739,7 +737,7 @@ export default function App() {
 
   return (
     <div
-      className="relative min-h-screen w-full overflow-x-hidden flex flex-col justify-between transition-colors duration-700"
+      className="storefront relative min-h-screen w-full overflow-x-hidden flex flex-col justify-between transition-colors duration-700"
       style={{
         backgroundColor: activeBg,
         color: activeText,
@@ -837,22 +835,8 @@ export default function App() {
             transition={{ duration: 0.35 }}
             className="showcase relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
-            <div className="lg:col-span-4 flex flex-col items-start justify-center space-y-5 order-2 lg:order-1">
+            <div className="lg:col-span-4 flex flex-col items-start justify-center space-y-5 order-2 lg:order-3">
               <div className="flex items-center gap-3">
-                <button
-                  onClick={handlePrev}
-                  aria-label="Previous cookie"
-                  className="w-10 h-10 rounded-full border border-[#63351D]/25 bg-[#63351D]/5 hover:bg-[#63351D]/15 flex items-center justify-center transition cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={handleNext}
-                  aria-label="Next cookie"
-                  className="w-10 h-10 rounded-full border border-[#63351D]/25 bg-[#63351D]/5 hover:bg-[#63351D]/15 flex items-center justify-center transition cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
                 <span className="text-xs uppercase tracking-[0.2em] text-[#60351F]/60 ml-1">
                   0{currentIndex + 1} / 0{PRODUCTS.length}
                 </span>
@@ -870,7 +854,11 @@ export default function App() {
                   <span className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#60351F]">
                     {activeProduct.category}
                   </span>
-                  <h1 className="display-heading text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-tight">
+                  <h1
+                    lang={isArabicHeading ? 'ar' : undefined}
+                    dir={isArabicHeading ? 'rtl' : undefined}
+                    className={`display-heading text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-tight ${isArabicHeading ? 'arabic-heading' : ''}`}
+                  >
                     {activeProduct.name}
                   </h1>
                   <p className="text-sm sm:text-base text-[#60351F]/75 leading-relaxed max-w-md">
@@ -907,6 +895,7 @@ export default function App() {
 
             <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
               <div className="cookie-stage relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[410px] xl:h-[410px] flex items-center justify-center">
+                <button onClick={handlePrev} aria-label="Previous cookie" className="carousel-arrow carousel-prev"><ChevronLeft size={20} /></button>
                 <AnimatePresence custom={direction} mode="wait">
                   <motion.div
                     key={activeProduct.id}
@@ -935,6 +924,7 @@ export default function App() {
                     </motion.div>
                   </motion.div>
                 </AnimatePresence>
+                <button onClick={handleNext} aria-label="Next cookie" className="carousel-arrow carousel-next"><ChevronRight size={20} /></button>
               </div>
 
               <p className="text-xs sm:text-sm tracking-wide text-[#60351F]/75 text-center mt-2">
@@ -942,7 +932,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="lg:col-span-3 flex flex-col items-start lg:items-end justify-between space-y-6 order-3">
+            <div className="lg:col-span-3 flex flex-col items-start justify-between space-y-6 order-3 lg:order-1">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeProduct.id}
@@ -950,17 +940,15 @@ export default function App() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -16 }}
                   transition={{ duration: 0.35 }}
-                  className="lg:text-right space-y-5 w-full"
+                  className="space-y-5 w-full"
                 >
                   <div>
                     <div className="text-4xl sm:text-5xl font-bold tracking-tight">
-                      {BRAND_CONFIG.currency}
-                      {activeProduct.price.toFixed(2)}
+                      {formatPrice(activeProduct.price)}
                     </div>
                     {activeProduct.previousPrice && (
                       <div className="text-xl sm:text-2xl text-[#60351F]/45 line-through font-medium mt-0.5">
-                        {BRAND_CONFIG.currency}
-                        {activeProduct.previousPrice.toFixed(2)}
+                        {formatPrice(activeProduct.previousPrice)}
                       </div>
                     )}
                   </div>
@@ -970,7 +958,7 @@ export default function App() {
                       <p className="text-xs uppercase tracking-[0.18em] text-[#60351F]/70">
                         {activeProduct.variantLabel || 'Select option'}
                       </p>
-                      <div className="flex lg:justify-end gap-2.5">
+                      <div className="flex gap-2.5">
                         {activeProduct.variants.map((variant) => {
                           const isSelected = selectedVariant === variant;
                           return (
@@ -1126,8 +1114,7 @@ export default function App() {
                         {prod.description}
                       </p>
                       <p className="text-sm font-bold mt-2">
-                        {BRAND_CONFIG.currency}
-                        {prod.price.toFixed(2)}
+                        {formatPrice(prod.price)}
                       </p>
                     </div>
                   </button>
@@ -1174,7 +1161,14 @@ export default function App() {
                   </button>
                 </div>
 
-                {cart.length === 0 ? (
+                {orderReceipt ? (
+                  <div className="py-12 text-center space-y-3" role="status">
+                    <h3 className="text-xl font-bold">Order received</h3>
+                    <p>Your order is being worked on.</p>
+                    <p className="text-xs break-all">Reference: {orderReceipt}</p>
+                    <button className="px-5 py-2 rounded-full bg-[#F4CF70]" onClick={() => { setOrderReceipt(''); setIsCartOpen(false); }}>Done</button>
+                  </div>
+                ) : cart.length === 0 ? (
                   <div className="py-16 text-center space-y-3">
                     <p className="text-[#60351F]/65 text-sm">
                       Your cookie box is currently empty.
@@ -1192,28 +1186,9 @@ export default function App() {
                   </div>
                 ) : isCheckingOut ? (
                   <form
-                    action="https://formsubmit.co/rafikmhf@gmail.com"
-                    method="POST"
                     onSubmit={handleCheckoutSubmit}
                     className="mt-4 space-y-3.5 max-h-[75vh] overflow-y-auto pr-1"
                   >
-                    <input
-                      type="hidden"
-                      name="_subject"
-                      value={`New Crave Cookie Order from ${customerName || 'Customer'}`}
-                    />
-                    <input type="hidden" name="_template" value="table" />
-                    <input
-                      type="hidden"
-                      name="Order_Items"
-                      value={formattedOrderSummary}
-                    />
-                    <input
-                      type="hidden"
-                      name="Total_Price"
-                      value={`${BRAND_CONFIG.currency}${totalCartPrice.toFixed(2)}`}
-                    />
-
                     <div>
                       <label className="block text-xs uppercase tracking-wider text-[#60351F]/75 mb-1">
                         Full Name *
@@ -1290,11 +1265,11 @@ export default function App() {
                         Total ({totalCartItems} {totalCartItems === 1 ? 'item' : 'items'})
                       </span>
                       <span className="font-bold text-[#60351F]">
-                        {BRAND_CONFIG.currency}
-                        {totalCartPrice.toFixed(2)}
+                        {formatPrice(totalCartPrice)}
                       </span>
                     </div>
 
+                    {checkoutError && <p role="alert" className="text-red-800">{checkoutError}</p>}
                     <div className="flex items-center gap-2.5 pt-1">
                       <button
                         type="button"
@@ -1307,6 +1282,7 @@ export default function App() {
                         Back
                       </button>
                       <button
+                        disabled={orderSubmitted}
                         type="submit"
                         className="flex-1 py-3 rounded-full bg-[#F4CF70] text-[#241309] font-semibold text-sm hover:brightness-105 transition cursor-pointer"
                       >
@@ -1336,8 +1312,7 @@ export default function App() {
                             {item.variant}
                           </p>
                           <p className="text-xs font-semibold text-[#60351F] mt-1">
-                            {BRAND_CONFIG.currency}
-                            {(item.price * item.quantity).toFixed(2)}
+                            {formatPrice((item.price * item.quantity))}
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5 bg-[#63351D]/5 rounded-full px-2 py-1">
@@ -1368,8 +1343,7 @@ export default function App() {
                   <div className="flex items-center justify-between text-base font-bold">
                     <span>Subtotal</span>
                     <span className="text-[#60351F]">
-                      {BRAND_CONFIG.currency}
-                      {totalCartPrice.toFixed(2)}
+                      {formatPrice(totalCartPrice)}
                     </span>
                   </div>
                   <button
